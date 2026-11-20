@@ -1,0 +1,259 @@
+\doheading{2}{title}{HW 2}
+
+\textbf{Introduction}   
+
+This homework assignment goes through several experiments involving an agent learning the optimal way to traverse a gridworld. The first experiment implements a racetrack gridworld, where the racecar learns the optimal policy for reaching a finishing state in the least amount of steps possible, while avoiding boundaries. This gridworld follows the design as specified in Sutton and Barto exercise 5.12 and involves comparing two agents with varying epsilon and learning rate parameters. In Part 2, an agent is trained while sharing the same gridworld with a car following the optimal policy learned in Part 1. Here, the car will learn to navigate the griworld with the added ability to know the relative position of the other car. In Part 3, a new gridworld is designed, and a Monte Carlo learning algorithm is compared with a Sarsa TD algorithm.
+
+
+\qn{1}
+
+Experiment one examines the results of an agent learning the optimal route from a starting cell to a finish cell in a gridworld. The car maintains a velocity, and in each state, chooses an action which is defined as a movement in the horizonal and vertical directions. The action is then applied to the velocity, allowing the agent to choose to speed up or slow down. Velocity must be non-negative, and the options for actions take the range of [-1, 1] for both directions. The agent decides on which reward to chose based on an $\epsilon$ - greedy policy. After it chooses an action, it updates its velocity and then moves to the next cell as dictated by that velocity. The car is assumed to "teleport" to the next cell, which can be thought of as jumping over any obstacles. This new cell may either be a valid track cell, a boundary cell, or an off-grid cell. In the case of a valid cell, the car's current cell updates to become the new cell it moved to. Otherwise, the car restarts to one of the starting cells, its velocity is reset to zero, and the episode continues. An episode is deemed to be finished when a car lands on a finishing cell. 
+
+The reward for all actions is initialized to 0, and the enviromnet returns a reward of -1 for entry into any cell. This way, agents are incentivized to explore quickly at the begining while little to no information is available, since the default actions will look better than any learned action. The discount rate used is 1,  ie no discounting is applied. The Q table is implemented as a hash table, where keys are the agent's current velocity and cell, and the hash return is a possibe acceleration. Below is the first-visist MC control algorithm used for this problem: 
+
+\includegraphics[width=0.7\linewidth]{"../figs/First_visit_MC_algo.png"}
+
+The soft policy follows an $\epsilon$ greedy policy. However, instead of updating the Q table by averaging rewards, I use learning update using the following formula:
+
+\begin{equation}
+    \begin{aligned}
+        &updatedReward_{state, velocity} = \\
+        &currentReward_{state, velocity} + \\
+        &alpha * (Return_t - currentReward_{state, velocity})
+    \end{aligned}
+\end{equation}
+
+Where $\alpha$ is a real number. This equation "nudges" the estimated reward in the direction of the reward observed from the environment. Only the first state-action encountered in an episode is updated.
+
+\pagebreak
+
+The gridworld I chose for this problem is represented in the following 2D grid. 
+
+\vspace{2em}
+
+\begin{center}
+\captionof*{figure}{Racetrack gridworld Diagram}
+\begin{BVerbatim}[fontsize=\large]
+#   #   #   #   #   #   #   #   #   # 
+#   S   .   .   .   .   .   .   .   # 
+#   .   .   .   .   #   #   .   .   # 
+#   .   .   .   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   .   .   .   .   .   .   .   F   # 
+#   .   .   .   .   .   .   .   F   # 
+#   #   #   #   #   #   #   #   #   #
+\end{BVerbatim}
+\captionof{figure}{The $10\times10$ racetrack. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells. The two cars start in the (1,1) cell.}
+\label{fig:racetrack}
+\end{center}
+
+\pagebreak
+
+\textbf{Results}
+
+For my Part 1 experiments, I experimented with training two agents, A1 and A2: A1 used $\epsilon = 0.05, \alpha = 0.05$ and A2 used $\epsilon = 0.5, \alpha = 0.5$. The goal of this was to see how quickly the different agents learned an optimal policy with limited training episodes. My hypothesis is that A1 will learn a better policy than A2 in the alloted time of 1,000 episodes due the ability to learn incremental improvements rather than noisy improvements, and remain more greedy after learning a decent policy.
+
+\begin{center}
+    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf"}
+    \captionof{figure}{Results of 1,000 episodes of training.}
+\end{center}
+
+\begin{center}
+    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf"}
+    \captionof{figure}{Results of 1,000 episodes of training.}
+\end{center}
+
+\vspace{3em}
+
+Below are the results from each agent following their best policy after 1,000 episodes:
+
+\begin{center}
+\captionof*{figure}{}
+\begin{BVerbatim}[fontsize=\large]
+#   #   #   #   #   #   #   #   #   # 
+#   0   1   2   .   .   .   .   .   # 
+#   S   .   3   .   #   #   .   .   # 
+#   .   .   .   .   #   #   .   .   # 
+#   #   #   4   .   #   #   .   .   # 
+#   #   #   5   .   #   #   .   .   # 
+#   #   #   .   6   #   #   .   .   # 
+#   .   .   .   .   .   7   .   F   # 
+#   .   .   .   .   .   .   .   8   # 
+#   #   #   #   #   #   #   #   #   #
+\end{BVerbatim}
+\captionof{figure}{Best policy for agent A1 with $\epsilon = 0.05$ agent and $\epsilon = 0.05$ agent. Numbered cells indicate the step number. Agent trained on 1,000 episodes. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells.}
+\end{center}
+
+\begin{center}
+\captionof*{figure}{}
+\begin{BVerbatim}[fontsize=\large]
+#   #   #   #   #   #   #   #   #   # 
+#   0   1   2   .   .   .   .   .   # 
+#   S   .   .   3   #   #   .   .   # 
+#   .   .   .   .   #   #   .   .   # 
+#   #   #   .   4   #   #   .   .   # 
+#   #   #   .   5   #   #   .   .   # 
+#   #   #   .   6   #   #   .   .   # 
+#   .   .   .   7   8   9   .   F   # 
+#   .   .   .   .   .   .   .  10   # 
+#   #   #   #   #   #   #   #   #   #
+\end{BVerbatim}
+\captionof{figure}{Best policy for agent A2 with $\epsilon = 0.5$ agent and $\epsilon = 0.5$ agent. Numbered cells indicate the step number. Agent trained on 1,000 episodes. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells.}
+\end{center}
+
+\textbf{Discussion}
+
+As anticipated, the Agent with lower learning rate (A1) and epsilon had a better optimal policy after 1,000 training runs compared to the agent with a much higher learning rate and epsilon (A2). Upon examination of the graphs, A1 had much longer episodes than agent A2 in the first few hundred episodes, but was able to learn an optimal policy quicker over the 1,000 episodes. The agent with the lower learning rate and epsilon likely reached this optimality faster because it was more consistent in how it learned and behaved. With an epsilon of 0.05, it explored only 5\% of the time, meaning it spent most of its time exploiting the knowledge it had already acquired. Once it discovered a reasonably effective route, it was much more likely to continue following that route rather than experimenting with other routes. In contrast, the agent with an epsilon of 0.5 continued exploring randomly half the time, even after discovering potentially effective routes. Its higher learning rate also made its experiences more muddled and harder to guage an accurate estimate of the rewards. I found this very interesting in that even though A1 takes much longer episodes in the beginning, it pays off in the long run.
+
+
+\pagebreak
+
+\qn{2}
+
+In experiment 2, I examined the learning behavior of an agent that must learn the gridworld while also avoiding the trained agent following its optimal policy from the previous experiment. The new agent now has knowledge of the relative position of the other car in the form of a 5-cell radius arount itself. This information is given to the agent in the form of a tuple at the start of each step. For example, if the agent is in cell (5,5) and the other car is in cell (3,3), the relative position would be (-2, -2). The Q table for this new agent is modified such that they keys are now a tuple of the agent's current velocity, current cell, and position of the other agent. In addition, a reward of -50 is given for colliding with the other car. When this happens, both cars reset and the episode continues.
+
+My hypothesis for this experiemet is that the agent learning to navigate the gridworld with the other car will take longer steps per episode, and find a sub optimal path due to its learned avoidance of the other car. To test this, I trained a control car which starts in the same cell, with no other car in the environment. Then, I add the A1 agent from part 1 into the grid, and train the new agent with A1 following its policy.
+
+The results for this new agent training under these conditions can be observed below:
+
+\begin{center}
+    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf"}
+    \captionof{figure}{Results of a single car trained from scratch. Training was 1,000 episodes.}
+\end{center}
+
+\begin{center}
+    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf"}
+    \captionof{figure}{Results of training from multi-car environment. The agent had knowledge of the other car's relative position, with at most 5 cells in every direction. Training was 1,000 episodes}
+\end{center}
+
+\begin{center}
+\captionof*{figure}{Best policy for Control Agent trained from scratch}
+\begin{BVerbatim}[fontsize=\large]
+#   #   #   #   #   #   #   #   #   # 
+#   S   .   .   .   .   .   .   .   # 
+#   0   1   2   .   #   #   .   .   # 
+#   .   .   3   .   #   #   .   .   # 
+#   #   #   4   .   #   #   .   .   # 
+#   #   #   .   5   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   .   .   .   .   .   6   .   F   # 
+#   .   .   .   .   .   .   .   7   # 
+#   #   #   #   #   #   #   #   #   #
+\end{BVerbatim}
+\captionof{figure}{Agent's parameters were $\epsilon = 0.05$ and $\alpha = 0.05$. Training was 1,000 episodes long. Numbered cells indicate the step number. Agent trained on 1,000 episodes. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells.}
+\end{center}
+
+\begin{center}
+\captionof*{figure}{Best policy for Multi-Agent Experiment}
+\begin{BVerbatim}[fontsize=\large]
+#   #   #   #   #   #   #   #   #   # 
+#   S   .   .   .   .   .   .   .   # 
+#   0   .   .   .   #   #   .   .   # 
+#   .   1   .   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   #   #   .   2   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   .   .   .   .   3   .   .   F   # 
+#   .   .   .   .   .   .   4   5   # 
+#   #   #   #   #   #   #   #   #   #
+\end{BVerbatim}
+\captionof{figure}{Agent's parameters were $\epsilon = 0.05$ $\alpha = 0.05$. Training was 1,000 episodes long. Numbered cells indicate the step number. Agent trained on 1,000 episodes ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells.}
+\end{center}
+
+\textbf{Discussion}
+
+
+These results show that with the new environment, and only 1,000 training runs, the agent learning with MC was not able to find a path to the finish, much less an optimal path. This can be seen as the grid shows a crash into one of the boundaries below the start. I believe the added complexity of the new environment led to a more difficult learning task for this agent. However, the agent learning with Sarsa was able to find a path towards the finish in 1,000 training runs, although it did not explore enough to use the teleporter. This goes to show that in a complex environment and limited training time, TD methods such as Sarsa can outperform other methods like MC because TD methods can learn while the agent traverses during an episode, rather than waiting for it to end.
+
+I believe one of the biggest reasons for this difference is how the two algorithms update their Q-values. With Monte Carlo, the agent must complete an entire episode before it can calculate the return and update its estimates. This means that even if the agent makes a particularly good or bad decision early in an episode, it cannot incorporate that experience into its Q-values until the episode finishes. In contrast, Sarsa updates its Q-values after every step using the reward received and the estimated value of the next state-action pair. This allows it to incorporate new information much more frequently, potentially making it more efficient when learning in an unfamiliar environment.
+
+
+\pagebreak
+
+\qn{3}
+
+For the third experiement, a new gridworld was created which expanded upon the original racetrack, and introduced a new learning algorithm, one-step Sarsa. The new gridworld introduces mud patches, where the agent's velocity is reduced by 1 in either direction, and a teleporter, which would allow the agent to teleport to a cell much further away upon entry. My hypothesis is that the agent will learn to avoid the mud patches, and to take the boosts, ultimately leading it to the teleporter and finish as fast as possible. In addition, I expect the agent learning with Sarsa to learn much more quickly than the agent using Monte Carlo. 
+
+Below is the algorithm used for one-step Sarsa:
+
+
+\includegraphics[width=0.7\linewidth]{"../figs/sarsa_algo.png"}
+
+
+Below is a depiction of the new gridword, where "M" cells are mud patches, "R" cells boost in the horizontal direction, and "T" is a teleporting cell. No additional rewards or punishments are given for entering these cells, only the car's velocity is changed.
+
+\begin{center}
+\captionof*{figure}{}
+\begin{BVerbatim}[fontsize=\large]
+#   #   #   #   #   #   #   #   #   # 
+#   S   R   .   R   .   .   .   T   # 
+#   .   M   M   .   #   #   .   .   # 
+#   .   M   M   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   .   .   .   .   .   .   .   F   # 
+#   .   .   .   .   .   .   .   F   # 
+#   #   #   #   #   #   #   #   #   #
+\end{BVerbatim}
+\captionof{figure}{New gridworld. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, ``F'' are finishing cells, ``M'' cells are Mud cells where velocity is reduced by 1 in either direction. ``R'' Cells increase velocity in the right direction upon entry. The ``T'' cell teleports the agent immediately to the finish upon entry.}
+\end{center}
+
+This gridworld was designed such that the best policy would result in the agent accelerating to the right while taking the right boosters, leading to the teleporter and ultimately finishing in the least amount of moves. Originally, I trained both agents with $10^7$ episodes, but this resulted in enough time for both agents to learn the optimal policy of reaching the teleporter. While this was anticipated, I didn't gain any information as to which algorithm is outperforming the other. For example, I was interested to see if the Sarsa algorithm learned an optimal policy quicker than the MC method. Therefore, I decided to revert back to 1,000 episodes for training. My hypothesis is that the agent using Sarsa will make more progress in the 1,000 episodes over the MC agent due to the sarsa algorithm allowing for learning as the agent moves, and doesn't need to wait for an entire episode to finish like MC does. Below are the results of this experiment:
+
+\textbf{Results}
+
+
+\begin{center}
+    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf"}
+    \captionof{figure}{Results of a first-visit MC agent in the new gridworld. Agent was trained on 1,000 episodes.}
+\end{center}
+
+\begin{center}
+    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf"}
+    \captionof{figure}{Results of a one-step Sarsa agent in the new gridworld. Agent was trained on 1,000 episodes.}
+\end{center}
+
+
+\begin{center}
+\captionof*{figure}{MC agent best policy}
+\begin{BVerbatim}[fontsize=\large]
+#   #   #   #   #   #   #   #   #   # 
+#   0   1   .   R   .   .   .   T   # 
+#   .   2   M   .   #   #   .   .   # 
+#   .   M   M   .   #   #   .   .   # 
+#   #   C   .   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   .   .   .   .   .   .   .   F   # 
+#   .   .   .   .   .   .   .   F   # 
+#   #   #   #   #   #   #   #   #   #
+\end{BVerbatim}
+\captionof{figure}{The ``C'' indicates a crash. The MC agent was never able to reach the finish in 1,000 episodes. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, ``F'' are finishing cells, ``M'' cells are Mud cells where velocity is reduced by 1 in either direction. ``R'' Cells increase velocity in the right direction upon entry. The ``T'' cell teleports the agent immediately to the finish upon entry. Agent trained on 1,000 episodes.}
+\end{center}
+
+
+\begin{center}
+\captionof*{figure}{Sarsa agent best policy}
+\begin{BVerbatim}[fontsize=\large]
+#   #   #   #   #   #   #   #   #   # 
+#   0   1   2   R   3   4   .   T   # 
+#   .   M   M   .   #   #   5   .   # 
+#   .   M   M   .   #   #   .   .   # 
+#   #   #   .   .   #   #   6   .   # 
+#   #   #   .   .   #   #   7   .   # 
+#   #   #   .   .   #   #   .   .   # 
+#   .   .   .   .   .   .   8   F   # 
+#   .   .   .   .   .   .   9   F   # 
+#   #   #   #   #   #   #   #   #   #
+\end{BVerbatim}
+\captionof{figure}{``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, ``F'' are finishing cells, ``M'' cells are Mud cells where velocity is reduced by 1 in either direction. ``R'' Cells increase velocity in the right direction upon entry. The ``T'' cell teleports the agent immediately to the finish upon entry. Agent trained on 1,000 episodes.}
+\end{center}
+
+\textbf{Discussion}
+
+In this experiment, I compared first-visit Monte Carlo control with one-step Sarsa in a more complex environment containing mud patches, boosters, and a teleporter. The mud patches reduced the car's velocity, the boosters increased its velocity, and the teleporter provided a shortcut to the finish. Essentially, Monte Carlo failed to reach the finish, while Sarsa learned a path toward the finish but did not discover the teleporter. This suggests that Sarsa made more progress within the limited training period, even though neither agent learned the optimal route.
+
+I believe the reason for this difference is how the two algorithms update their estimates. Monte Carlo waits until an entire episode is completed before calculating the return and updating the state-action values. Sarsa, on the other hand, updates its estimates after every step using the immediate reward and the estimated value of the next state-action pair. Because of these more frequent updates, Sarsa may be able to learn useful information more quickly, particularly in an environment where episodes can be long or end in a crash. Monte Carlo must wait for the full outcome of an episode before learning from it, which may slow its progress when training time is limited.

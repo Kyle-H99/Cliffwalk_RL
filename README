@@ -1,0 +1,44 @@
+HW2 Racetrack Monte Carlo learning
+
+folder structure:
+hw2
+    classes
+        all *py files 
+    tests
+        all *py test files 
+    
+    racetrack.ipynb
+        notebook for simulating
+
+
+how to run:
+    run the racetrack.ipynb
+
+how to test:
+    from hw folder:
+
+    run all tests:
+        python -m unittest discover -s tests -v 
+
+    how to run one test file, all test classes
+        python -m unittest tests.test_car -v
+
+    how to run one test class in one test file
+        python -m unittest tests.test_velocity.TestVelocity -v
+
+
+Brief description of the code structure:
+- a grid object holds cell objects, representing states
+- A car object traverses the grid by moving from cell to cell based on its velocity
+- each step, the car takes an action based on its current cell and velocity, updates its velocity, then moves
+- an action is defined as an acceleration of one of (-1, 0, 1) for both horizontal and vertical movement.
+- car may only move down and right (non-negative velocity) and velocity is capped at 4 in either direction
+- a velocity update to (0,0) in a non-starting cell is rejected
+- the CellAction object holds each cell-action, and is unique to all others. It holds the reward and update function
+- the cell action objects are collected by an episode object throughout the episode. The episode object updates all actions.
+- each car owns its own Q table. Cars traverse the same grid instance / same cells
+- the velocity object updates itself with an action 
+- the environment determines the reward based on crashes with boundaries, collisions, and moving 
+- cars are assumed to teleport to the new cell.
+- a car must land on a finishing cell to finish the episode.
+- the bumper car is aware of its position relative of the other car up to 4 spaces in either direction.
