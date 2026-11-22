@@ -1,5 +1,5 @@
 from classes.Cell import *
-from classes.CellEnum import *
+from classes.CellType import *
 from classes.CellFactory import *
 import unittest
 
@@ -8,7 +8,7 @@ class TestCell(unittest.TestCase):
     def setUp(self) -> None:
         self.cell:Cell = CellFactory.makeCell(".", 0, 0)
 
-    def testEquality(self):
+    def test_Equality(self):
 
         c1:Cell = CellFactory.makeCell(".", 0, 0)
         c2:Cell = CellFactory.makeCell(".", 0, 1)
@@ -17,7 +17,7 @@ class TestCell(unittest.TestCase):
         self.assertEqual(c1, c3)
         self.assertNotEqual(c1, c2)
 
-    def pathLabel(self):
+    def test_pathLabel(self):
         self.cell.setPathLabel("g")
         self.cell.resetPathLabel()
 

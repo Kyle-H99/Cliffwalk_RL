@@ -1,5 +1,5 @@
 from classes.Grid import *
-from classes.Car import *
+from classes.Agent import *
 from classes.Episode import *
 from classes.helper_funcs import *
 import unittest

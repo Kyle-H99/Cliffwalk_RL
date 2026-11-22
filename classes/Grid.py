@@ -1,39 +1,42 @@
 from .Cell import *
 from .CellFactory import CellFactory
-from .Velocity import *
+from .CellAction import *
 import numpy as np
-from numpy.typing import NDArray
-from collections.abc import Iterator
-from typing import Any
 
 class Grid_NxN:
-    def __init__(self, dimension: int) -> None:
+    def __init__(self, spec:list[list[str]]) -> None:
 
     # public
-        self.theGrid: NDArray[np.object_] = np.empty((dimension, dimension), dtype=np.object_)
+        self.rows:int = len(spec)
+        self.cols:int = len(spec[0])
+        self.startingCells: list[Cell] = [] # assigned during makeGrid()
 
-    # private
-        self.__startingCells: list[Cell] = []
-        self.__dimension: int = dimension
+        # holds Cell
+        self.theGrid: np.ndarray = self._makeGrid(self.rows, self.cols, spec)
 
-# public
 
-    # setters
+# setters
 
-    def makeGrid(self, grid: list[list[str]]) -> None:
+    def _makeGrid(self, rows:int, cols:int, spec: list[list[str]]) -> np.ndarray:
+        """
+        - build grid flat then reshape
+        """
+        flatSpec: np.ndarray = np.array(spec, dtype=object).flatten()
+        flatGrid: np.ndarray = np.empty_like(flatSpec, dtype=object)
 
-        for i, row in enumerate(grid):
-            for j, label in enumerate(row):
+        for i, label in enumerate(flatSpec):
 
-                cell = CellFactory.makeCell(label, i, j)
-                cell.row, cell.col = i, j
+            cell:Cell = CellFactory.makeCell(label, *divmod(i, cols))
 
-                if cell.type == CellType.STARTING:
-                    self.__startingCells.append(cell)
+            if cell.type == CellType.STARTING:
+                self.startingCells.append(cell)
+            
+            flatGrid[i] = cell
 
-                self.theGrid[i][j] = cell
+        return flatGrid.reshape(rows, cols)
 
-    # getters
+    
+# getters
 
     def showStates(self) -> None:
         for _, row in enumerate(self.theGrid):
@@ -47,21 +50,23 @@ class Grid_NxN:
     def getStartingCell(self) -> Cell:
 
         # choose random starting cell
-        index: int = np.random.randint(0, len(self.__startingCells))
+        index: int = np.random.randint(0, len(self.startingCells))
         
-        return self.__startingCells[index]
+        return self.startingCells[index]
+
 
     # assumes car can "teleport" using current velocity
     # as long as destination is in the grid and is not a boundary, it can go there
-    def getNewCell(self, currentCell: Cell, velocity: Velocity) -> Cell:
+    def getNewCell(self, currentCell: Cell, action:CellAction) -> Cell:
         
         # get new coordinates
-        row: int = currentCell.row + velocity.vertical
-        col: int = currentCell.col + velocity.horizontal
+        row: int = currentCell.row + action.vertical
+        col: int = currentCell.col + action.horizontal
 
-        # check if cell is OOB
-        if (row < 0 or row >= self.__dimension) or (col < 0 or col >= self.__dimension):
-            return CellFactory.makeCell("#", row, col)
+        # should never have OOB cells here
+        if (row < 0 or row >= self.rows) or (col < 0 or col >= self.cols):
+            raise Exception("oob cell")
+            return CellFactory.makeCell("OOB", row, col)
 
         # get the destination cell
         destination: Cell = self.theGrid[row][col]
@@ -69,12 +74,6 @@ class Grid_NxN:
 
         return destination
 
-    def getFlatCellIterator(self) -> Iterator[Any]:
-        return iter(self.theGrid.flat)
-
-# private
-
-
     # testing methods
     def getAllStartingCells(self) -> list[Cell]:
-        return self.__startingCells
+        return self.startingCells

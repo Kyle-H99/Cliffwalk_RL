@@ -1,93 +1,67 @@
 from classes.Grid import *
+from classes.CellAction import *
 import unittest
 
 class TestGrid(unittest.TestCase):
 
     def setUp(self) -> None:
-        self.racetrack = Grid_NxN(6)
-        self.racetrack.makeGrid([
-            ["#", "#", "#", "#", "#", "#"],
-            ["#", ".", "S", "S", ".", "#"],
-            ["#", ".", ".", ".", ".", "#"],
-            ["#", ".", ".", ".", ".", "#"],
-            ["#", ".", ".", ".", ".", "#"],
-            ["#", "F", "F", "F", "F", "#"],
-        ])
+        self.spec = [
+            ["#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#"],
+            ["#", "S", "C", "C", "C", "C", "C", "C", "C", "C", "C", "F", "#"],
+            ["#", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "#"],
+            ["#", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "#"],
+            ["#", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "#"],
+            ["#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#"],
+        ]
 
-    def test_make(self):
+        self.cliffwalk = Grid_NxN(self.spec)
+        
+    def test_init(self):
 
-        grid = self.racetrack.theGrid
-
-        for i, row in enumerate(grid):
-            for j, _ in enumerate(row):
-
-                cell: Cell = grid[i][j]
-                self.assertEqual(cell.row, i)
-                self.assertEqual(cell.col, j)
+        shape = (len(self.spec), len(self.spec[0]))
+        self.assertEqual(shape, self.cliffwalk.theGrid.shape)
 
         # check starting Cells
-        startingCells: list[Cell] = self.racetrack.getAllStartingCells()
+        startingCells: list[Cell] = self.cliffwalk.startingCells
 
-        for cell in startingCells:
-            print(cell.label)
-            self.assertEqual(cell.label, "S")
+        self.assertEqual(startingCells[0], self.cliffwalk.theGrid[1][1])
 
-        self.assertEqual(startingCells[0].row, 1)
-        self.assertEqual(startingCells[0].col, 2)
+    def test_showTest(self):
+
+        self.cliffwalk.showStates()
+        
 
     def test_newCellValid(self):
 
         # get first starting cell
-        start: Cell = self.racetrack.theGrid[1][2]
+        start: Cell = self.cliffwalk.theGrid[4][1]
 
-        # go left 1 down 2
-        vel: Velocity = Velocity(-1, 2)
+        # go up 1
+        action:CellAction = CellAction(0,1)
 
-        ending: Cell | None = self.racetrack.getNewCell(start, vel)
+        end:Cell = self.cliffwalk.getNewCell(start, action)
 
-        self.assertEqual(ending, self.racetrack.theGrid[3][1])
-
-    def test_newCellOOB(self):
-        # get first starting cell
-        start: Cell = self.racetrack.theGrid[1][2]
-
-        # go down 0 left 3
-        vel: Velocity = Velocity(-3, 0)
-
-        ending: Cell = self.racetrack.getNewCell(start, vel)
-
-        #  1, -1
-        self.assertTrue(ending.type, CellType.BOUNDARY)
-        self.assertEqual(ending.row, 1)
-        self.assertEqual(ending.col, -1)
+        self.assertEqual(end, self.cliffwalk.theGrid[5][1])
 
  
     def test_Boundary(self):
         # get second starting cell
-        start: Cell = self.racetrack.theGrid[1][3]
+        start: Cell = self.cliffwalk.theGrid[1][1]
 
-        # go right twice
-        vel: Velocity = Velocity(2, 0)
 
-        ending: Cell = self.racetrack.getNewCell(start, vel)
+        ending: Cell = self.cliffwalk.getNewCell(start, CellAction(-1,0))
 
-        self.assertEqual(ending, self.racetrack.theGrid[1][5])
+        self.assertEqual(ending, self.cliffwalk.theGrid[1][0])
         self.assertTrue(ending.type, CellType.BOUNDARY)
 
-    def test_twoJumps(self):
-        # get second starting cell
-        start: Cell = self.racetrack.theGrid[1][3]
+    def test_Cliff(self):
 
-        # go down twice, left once
-        vel: Velocity = Velocity(-1, 2)
+        start: Cell = self.cliffwalk.theGrid[1][1]
 
-        p1 = self.racetrack.getNewCell(start, vel)
+        end = self.cliffwalk.getNewCell(start, CellAction(1,0))
 
-        self.assertEqual(p1, self.racetrack.theGrid[3][2])
+        self.assertEqual(end, self.cliffwalk.theGrid[1][2])
 
-        # go down twice
-        vel = Velocity(0, 2)
+        self.assertTrue(end.type, CellType.CLIFF)
 
-        ending = self.racetrack.getNewCell(p1, vel) # type: ignore
 
-        self.assertEqual(ending, self.racetrack.theGrid[5][2])

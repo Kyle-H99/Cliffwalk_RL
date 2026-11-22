@@ -8,4 +8,4 @@ python -m unittest tests.test_car -v
 
 how to run one test class in one test file 
 
-python -m unittest tests.test_velocity.TestVelocity -v
+python -m unittest tests.test_velocity.TestVelocity test_vel -v

@@ -1,40 +1,38 @@
 from classes.Episode import *
-from classes.CellFactory import *
+from classes.Grid import *
 import unittest
 
 class TestEpisode(unittest.TestCase):
 
     def setUp(self) -> None:
-        self.episode: Episode = Episode(discountFactor=0.5)
 
-        self.cells: list[Cell] = [CellFactory.makeCell(".", i, j) for i in range(0,3) for j in range(0,3)]
+        self.spec = [
+            ["#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#"],
+            ["#", "S", "C", "C", "C", "C", "C", "C", "C", "C", "C", "F", "#"],
+            ["#", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "#"],
+            ["#", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "#"],
+            ["#", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "#"],
+            ["#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#", "#"],
+        ]
 
-        #### create actions, need to have different cells
-        self.actions: list[CellAction] = []
-        cellIndex = 0
-        for i in range(-1,2):
-            for j in range(-1,2):
-                self.actions.append(CellAction(i,j)) 
+        self.cliffwalk = Grid_NxN(self.spec)
+        self.episode:Episode = Episode(0.5, 0.001)
 
-                cellIndex += 1
-        ####
+    def test_simpleMC(self):
 
-    def test_update(self):
+        a1:CellAction = CellAction(0,1)
+        a2:CellAction = CellAction(1,0)
+        a3:CellAction = CellAction(1,0)
 
-        # add a bunch of episodes 
-        # udpate them with the rewards
-        # check
+        self.episode.addEvent(a1, -1)
+        self.episode.addEvent(a2, -1)
+        self.episode.addEvent(a3, -1)
 
-        for action in self.actions:
-            self.episode.addEvent(action, -1)
+        self.episode.updateMC()
 
-        self.episode.updateQtables()
-
-        # last action will be the one that brings us to the 
-        # terminal, so rewards start at -1 for last index and decrease backwards to first index
-        for i, action in enumerate(self.actions):
-            reward = -.9 + i/10
-            self.assertAlmostEqual(action.reward, reward, 3)
+        self.assertEqual(a3.estimatedReturn, -1 * self.episode.learningRate)
+        self.assertEqual(a2.estimatedReturn, -0.0015)
+        self.assertEqual(a1.estimatedReturn, -0.00175)
 
     def test_updateWithDupe(self):
 

@@ -1,6 +1,6 @@
 from classes.CellAction import *
 from classes.CellFactory import *
-from classes.CellEnum import *
+from classes.CellType import *
 import unittest
 
 class TestCellAction(unittest.TestCase):
@@ -45,8 +45,8 @@ class TestCellAction(unittest.TestCase):
     def test_rewardUpdates(self):
 
         action: CellAction = CellAction(0, 0)
-        action.update(10)
-        self.assertEqual(action.reward, 1)
+        action.update(10, 0.1)
+        self.assertEqual(action.estimatedReturn, 1)
 
-        action.update(10)
-        self.assertEqual(action.reward, 1.9)
+        action.update(10, 0.1)
+        self.assertEqual(action.estimatedReturn, 1.9)

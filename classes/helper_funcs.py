@@ -1,5 +1,4 @@
-from classes.Car import Car
-from classes.BumperCar import BumperCar
+from classes.Agent import Agent
 from classes.Episode import Episode
 from classes.CellAction import CellAction
 from classes.globals import *
@@ -9,115 +8,102 @@ from numpy.typing import NDArray
 import matplotlib.pyplot as plt
 from collections.abc import Callable
 
-def generateEpisodeSingleCar(car: Car) -> Episode:
+def generateEpisodeMC(agent:Agent, discountFactor:float, learningRate:float) -> Episode:
 
-    episode: Episode = Episode()
-    car.restartCar()
+    episode: Episode = Episode(discountFactor, learningRate)
+    agent.restartAgent()
 
     while True:
 
-        action: CellAction = car.takeAction()
-
-        car.updateVelocity(action)
-        crashed: bool = car.moveCar()
+        # follow the e-greedy policy
+        action: CellAction = agent.takeAction()
+        agent.moveAgent(action)
 
         # get reward for arriving at new cell
-        reward:int = car.getCurrentCell().getReward()
+        reward:int = agent.currentCell.reward
 
         # add episode
         episode.addEvent(action, reward)
 
-        if crashed:
-            car.restartCar()
-            continue
-
-        if car.isFinished():
+        if agent.isFinished():
             break
+
+        if agent.currentCell.type in [CellType.CLIFF, CellType.BOUNDARY]:
+            agent.restartAgent()
 
     return episode
 
-def genEpisodeNewWorld(car:Car) -> Episode:
+def genEpisodeNewWorld(Agent:Agent) -> Episode:
+    raise NotImplementedError
     episode: Episode = Episode()
-    car.restartCar()
+    agent.restartAgent()
 
     while True:
 
-        action: CellAction = car.takeAction()
-        car.updateVelocity(action)
-        crashed: bool = car.moveCar()
+        action: CellAction = agent.takeAction()
+        agent.updateVelocity(action)
+        crashed: bool = agent.moveAgent()
 
         # get reward for arriving at new cell
-        reward:int = car.getCurrentCell().getReward()
+        reward:int = agent.getCurrentCell().getReward()
 
         # add episode
         episode.addEvent(action, reward)
 
         # new conditions
-        if car.getCurrentCell().type == CellType.RIGHT:
-            car.updateVelocity(CellAction(1,0,0))
+        if agent.getCurrentCell().type == CellType.RIGHT:
+            agent.updateVelocity(CellAction(1,0,0))
 
-        if car.getCurrentCell().type == CellType.TELEPORT:
-            car.setCurrentCell(car.grid.theGrid[7][8])
+        if agent.getCurrentCell().type == CellType.TELEPORT:
+            agent.setCurrentCell(agent.grid.theGrid[7][8])
 
-        if car.getCurrentCell().type == CellType.MUD:
-            car.updateVelocity(CellAction(-1, -1,0))
+        if agent.getCurrentCell().type == CellType.MUD:
+            agent.updateVelocity(CellAction(-1, -1,0))
 
         if crashed:
-            car.restartCar()
+            agent.restartAgent()
             continue
 
-        if car.isFinished():
+        if agent.isFinished():
             break
 
     return episode
 
-def generateEpisodeTD(car:Car) -> Episode:
+def generateEpisodeTD(agent:Agent, discountFactor:float, learningRate:float) -> None:
 
-    episode: Episode = Episode()
-    car.restartCar()
+    agent.restartAgent()
+    action:CellAction = agent.takeAction()
 
     while True:
 
-        action: CellAction = car.takeAction()
-        car.updateVelocity(action)
-        crashed: bool = car.moveCar()
+        # move agent and get reward
+        agent.moveAgent(action)
+        reward:int = agent.currentCell.reward
 
-        # get reward for arriving at new cell
-        reward:int = car.getCurrentCell().getReward()
+        # if we finished, end episode and update with reward = 0
+        if agent.currentCell.type == CellType.FINISH:
+            action.updateTD(reward=reward, theReturn=0, discount=discountFactor, learningRate=learningRate)
+            return
 
-        # add episode
-        episode.addEvent(action, reward)
+        # if action brings us to a boundary or cliff, restart car
+        if agent.currentCell.type in [CellType.CLIFF, CellType.BOUNDARY]:
+            agent.restartAgent()
 
-        episode.updateOneStepSarsa(finished=False)
+        # get next action, but don't take it yet
+        nextAction:CellAction = agent.takeAction()
 
-        # new conditions
-        if car.getCurrentCell().type == CellType.RIGHT:
-            car.updateVelocity(CellAction(1,0,0))
+        # get bootstrapped return
+        boostrappedReturn:float = nextAction.estimatedReturn
 
-        if car.getCurrentCell().type == CellType.TELEPORT:
-            car.setCurrentCell(car.grid.theGrid[7][8])
+        # update current action
+        action.updateTD(reward=reward, theReturn=boostrappedReturn, discount=discountFactor, learningRate=learningRate)
 
-        if car.getCurrentCell().type == CellType.MUD:
-            car.updateVelocity(CellAction(-1, -1,0))
-
-        if car.isFinished():
-            episode.updateOneStepSarsa(finished=True)
-            break
-
-
-        if crashed:
-            car.restartCar()
-            continue
-
-    return episode
-
-
-def trainSingleCar(func:Callable[[Car], Episode], car: Car, loops: int) -> list[int]:
-
+def trainSingleAgent(func:Callable[[Agent], Episode], Agent: Agent, loops: int) -> list[int]:
+    raise NotImplementedError
     stepsPerEpisode: list[int] = []
     for _ in range(loops):
 
-        episode: Episode = func(car)
+        episode: Episode = func(Agent)
         stepsPerEpisode.append(len(episode))
 
         # update q table
@@ -125,68 +111,9 @@ def trainSingleCar(func:Callable[[Car], Episode], car: Car, loops: int) -> list[
 
 
     return stepsPerEpisode
-
-
-# trained car just follows argmaxes
-# both cars restart if learner hits wall or collision
-# both cases continue the episode, but for collisions, reward is -50
-# once trained car hits finish, stays there
-# learner must finish on different finishing cell, ie Grid must have >1 finish
-def generateEpisodeMultiCar(trainedCar:Car, learningCar:BumperCar) -> Episode:
-
-    episode: Episode = Episode()
-    trainedCar.restartCar()
-    learningCar.restartCar()
-
-    while True:
-
-        relHoriz, relVert = calcRelPosition(trainedCar.getCurrentCell(), learningCar.getCurrentCell())
-        
-        learnAction:CellAction = learningCar.takeAction(relHoriz, relVert)
-        learningCar.updateVelocity(learnAction)
-        hitBoundary: bool = learningCar.moveCar()
-        reward:int = learningCar.getCurrentCell().getReward()
-
-        # trained car stays parked once it finishes
-        if not trainedCar.isFinished():
-            trainAction: CellAction = trainedCar.getBestAction()
-            trainedCar.updateVelocity(trainAction)
-            trainedCar.moveCar()
-
-        collision:bool = learningCar.getCurrentCell() == trainedCar.getCurrentCell()
-
-        # need to manually check a crash, if both car's current cells equal eachother
-        # a collision with othe car ends eipsode?? no for now
-        if hitBoundary or collision:
-            episode.addEvent(learnAction, -50 if collision else reward)
-            trainedCar.restartCar()
-            learningCar.restartCar()
-            continue                     
-
-
-        episode.addEvent(learnAction, reward)
-
-        if learningCar.isFinished():
-            break
-
-    return episode
-
-
-def trainMultiCar(func:Callable[[Car, BumperCar], Episode], trainedCar:Car, learningCar:BumperCar, loops:int) -> list[int]:
-    stepsPerEpisode: list[int] = []
-
-    for _ in range(loops):
-
-        episode: Episode = func(trainedCar, learningCar)
-        stepsPerEpisode.append(len(episode))
-
-        # update q table
-        episode.updateQtables()
-
-    return stepsPerEpisode
-
 
 def graphSeries(stepsPerEp: NDArray[np.float64], filename:str, graphTitle:str):
+    raise NotImplementedError
     data = pd.Series(stepsPerEp)
 
     plt.plot(data.index, data.values)

@@ -1,9 +1,10 @@
-from .CellEnum import CellType
+from .CellType import CellType
 
 
 class Cell:
     def __init__(self, row: int, col: int, type: CellType, label:str, reward:int):
     # public
+    
         self.type: CellType = type
         self.label: str = label
         self.pathLabel: str = self.label

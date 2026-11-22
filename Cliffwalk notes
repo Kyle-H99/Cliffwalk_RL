@@ -1,0 +1,14 @@
+Cliffwalk notes:
+
+- undiscounted, episodic
+- 4 actions: up, down, left, right
+- reward: -1 on non-cliff; cliff is -100, agent restarts, episode continues
+- episode ends when agent reaches goal
+
+func approx
+- create a weight class? singleton 
+
+TD 
+- I coded this wrong initially
+- we don't need an Episode class at all
+- we just observe s, R' and A', and use the q table values as the bootstrap to learn off of.
