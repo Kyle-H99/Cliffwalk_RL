@@ -45,8 +45,8 @@ class TestCellAction(unittest.TestCase):
     def test_rewardUpdates(self):
 
         action: CellAction = CellAction(0, 0)
-        action.update(10, 0.1)
+        action.updateMC(10, 0.1)
         self.assertEqual(action.estimatedReturn, 1)
 
-        action.update(10, 0.1)
+        action.updateMC(10, 0.1)
         self.assertEqual(action.estimatedReturn, 1.9)

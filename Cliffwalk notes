@@ -12,3 +12,6 @@ TD
 - I coded this wrong initially
 - we don't need an Episode class at all
 - we just observe s, R' and A', and use the q table values as the bootstrap to learn off of.
+
+11-22 todo:
+    - have training return the list of action and rewards, so i can graph both

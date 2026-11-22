@@ -54,6 +54,24 @@ class Grid_NxN:
         
         return self.startingCells[index]
 
+    # the four moves available from any cell, as (horizontal, vertical)
+    
+
+    def getValidCoords(self, cell: Cell) -> list[tuple[int, int]]:
+        """
+        - returns the (horizontal, vertical) moves from this cell that stay inside the grid
+        """
+        valid: list[tuple[int, int]] = []
+        directions: list[tuple[int, int]] = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+        for horizontal, vertical in directions:
+            row: int = cell.row + vertical
+            col: int = cell.col + horizontal
+
+            if 0 <= row < self.rows and 0 <= col < self.cols:
+                valid.append((horizontal, vertical))
+
+        return valid
 
     # assumes car can "teleport" using current velocity
     # as long as destination is in the grid and is not a boundary, it can go there

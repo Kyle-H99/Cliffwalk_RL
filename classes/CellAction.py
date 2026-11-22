@@ -8,11 +8,19 @@ class CellAction:
         self.vertical:int = y
         self.estimatedReturn: float = 0.0
     
-    def update(self, reward: float, learningRate:float):
+    def updateMC(self, reward: float, learningRate:float):
 
         # update action
         self.estimatedReturn: float  = self.estimatedReturn + learningRate * (reward -  self.estimatedReturn)
 
+    def updateTD(self, reward:int, theReturn:float, learningRate:float, discountRate:float) -> None:
+        
+        self.estimatedReturn: float  = self.estimatedReturn + learningRate * (reward + discountRate * theReturn -  self.estimatedReturn)
+
+    def getCoords(self) -> tuple[int, int]:
+        return (self.horizontal, self.vertical)
+
 
     def __str__(self) -> str:
         return f"A: ({self.horizontal}, {self.vertical}), R: {self.estimatedReturn} "
+

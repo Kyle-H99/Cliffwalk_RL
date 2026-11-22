@@ -8,10 +8,13 @@ from numpy.typing import NDArray
 import matplotlib.pyplot as plt
 from collections.abc import Callable
 
-def generateEpisodeMC(agent:Agent, discountFactor:float, learningRate:float) -> Episode:
+def generateEpisodeMC(agent:Agent, discountRate:float, learningRate:float) -> Episode:
+    """
+    - updates actions with MC within method; after episode
+    """
 
-    episode: Episode = Episode(discountFactor, learningRate)
-    agent.restartAgent()
+    episode: Episode = Episode(discountRate, learningRate)
+    agent.restartPosition()
 
     while True:
 
@@ -26,94 +29,103 @@ def generateEpisodeMC(agent:Agent, discountFactor:float, learningRate:float) -> 
         episode.addEvent(action, reward)
 
         if agent.isFinished():
-            break
+            episode.updateMC()
+            return episode
 
-        if agent.currentCell.type in [CellType.CLIFF, CellType.BOUNDARY]:
-            agent.restartAgent()
+        if agent.currentCell.type == CellType.CLIFF:
+            agent.restartPosition()
 
-    return episode
+def generateEpisodeSarsa(agent:Agent, discountRate:float, learningRate:float) -> Episode:
+    """
+    - if we are at finish, end; actions in that state do not get updated
+    """
 
-def genEpisodeNewWorld(Agent:Agent) -> Episode:
-    raise NotImplementedError
-    episode: Episode = Episode()
-    agent.restartAgent()
-
-    while True:
-
-        action: CellAction = agent.takeAction()
-        agent.updateVelocity(action)
-        crashed: bool = agent.moveAgent()
-
-        # get reward for arriving at new cell
-        reward:int = agent.getCurrentCell().getReward()
-
-        # add episode
-        episode.addEvent(action, reward)
-
-        # new conditions
-        if agent.getCurrentCell().type == CellType.RIGHT:
-            agent.updateVelocity(CellAction(1,0,0))
-
-        if agent.getCurrentCell().type == CellType.TELEPORT:
-            agent.setCurrentCell(agent.grid.theGrid[7][8])
-
-        if agent.getCurrentCell().type == CellType.MUD:
-            agent.updateVelocity(CellAction(-1, -1,0))
-
-        if crashed:
-            agent.restartAgent()
-            continue
-
-        if agent.isFinished():
-            break
-
-    return episode
-
-def generateEpisodeTD(agent:Agent, discountFactor:float, learningRate:float) -> None:
-
-    agent.restartAgent()
+    agent.restartPosition()
+    episode:Episode = Episode(0,0) # only used for storing actions
     action:CellAction = agent.takeAction()
 
     while True:
 
-        # move agent and get reward
+        # move according to policy
         agent.moveAgent(action)
-        reward:int = agent.currentCell.reward
 
-        # if we finished, end episode and update with reward = 0
+        # get reward for moving to current state
+        thisReward:int = agent.currentCell.reward
+
+        episode.addEvent(action, thisReward)
+
+        # if we finished, update the action that brought us here, return = 0
+        # end episode
         if agent.currentCell.type == CellType.FINISH:
-            action.updateTD(reward=reward, theReturn=0, discount=discountFactor, learningRate=learningRate)
-            return
+            action.updateTD(reward=thisReward, theReturn=0, learningRate=learningRate, discountRate=discountRate)
+            return episode
 
-        # if action brings us to a boundary or cliff, restart car
-        if agent.currentCell.type in [CellType.CLIFF, CellType.BOUNDARY]:
-            agent.restartAgent()
+        # if at a boundary or cliff, restart car
+        if agent.currentCell.type == CellType.CLIFF:
+            agent.restartPosition()
 
-        # get next action, but don't take it yet
+        # observe next action, don't move yet
         nextAction:CellAction = agent.takeAction()
 
         # get bootstrapped return
-        boostrappedReturn:float = nextAction.estimatedReturn
+        bootstrappedReturn:float = nextAction.estimatedReturn
 
         # update current action
-        action.updateTD(reward=reward, theReturn=boostrappedReturn, discount=discountFactor, learningRate=learningRate)
+        action.updateTD(reward=thisReward, theReturn=bootstrappedReturn, discountRate=discountRate, learningRate=learningRate)
 
-def trainSingleAgent(func:Callable[[Agent], Episode], Agent: Agent, loops: int) -> list[int]:
-    raise NotImplementedError
+        # update action for next loop
+        action = nextAction
+
+def generateEpisodeQLearning(agent:Agent, discountRate:float, learningRate:float) -> Episode:
+    """
+    - if we are at finish, end; actions in that state do not get updated
+    - we do not need to save our previous action because we are off policy now
+    """
+
+    agent.restartPosition()
+    episode:Episode = Episode(0,0) # only used for storing actions
+    
+    while True:
+
+        # move according to policy
+        action:CellAction = agent.takeAction()
+        agent.moveAgent(action)
+
+        # get reward for moving to current state
+        thisReward:int = agent.currentCell.reward
+
+        episode.addEvent(action, thisReward)
+
+        # if we finished, update the action that brought us here, return = 0
+        # end episode
+        if agent.currentCell.type == CellType.FINISH:
+            action.updateTD(reward=thisReward, theReturn=0, learningRate=learningRate, discountRate=discountRate)
+            return episode
+
+        # if at a boundary or cliff, restart car
+        if agent.currentCell.type == CellType.CLIFF:
+            agent.restartPosition()
+
+        # assume next action is the best action, off policy Q learning
+        nextAction:CellAction = agent.getBestAction()
+
+        # get bootstrapped return
+        bootstrappedReturn:float = nextAction.estimatedReturn
+
+        # update current action
+        action.updateTD(reward=thisReward, theReturn=bootstrappedReturn, discountRate=discountRate, learningRate=learningRate)
+
+def trainSingleAgent(func:Callable[..., Episode], loops:int, params: dict[str, object]) -> list[int]:
+
     stepsPerEpisode: list[int] = []
     for _ in range(loops):
 
-        episode: Episode = func(Agent)
+        episode: Episode = func(**params)
         stepsPerEpisode.append(len(episode))
-
-        # update q table
-        episode.updateQtables()
-
 
     return stepsPerEpisode
 
 def graphSeries(stepsPerEp: NDArray[np.float64], filename:str, graphTitle:str):
-    raise NotImplementedError
     data = pd.Series(stepsPerEp)
 
     plt.plot(data.index, data.values)

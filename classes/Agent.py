@@ -6,17 +6,16 @@ from numpy.typing import NDArray
 
 # has one assigned start cell, doesn't change
 class Agent:
-    def __init__(self, start:Cell, epsilon: float, grid: Grid_NxN, learningRate:float) -> None:
+    def __init__(self, start:Cell, epsilon: float, grid: Grid_NxN) -> None:
         
     # private
         self.grid: Grid_NxN = grid
         self.startCell:Cell = start
         self.currentCell: Cell = self.startCell
         self.epsilon: float = epsilon
-        self.learningRate:float = learningRate
 
         # holds CellActions
-        self.qTable: dict[Cell, list[CellAction]] = self._createQTable()
+        self.qTable: dict[Cell, dict[tuple[int, int], CellAction]] = self._createQTable()
 
 # public methods
 
@@ -31,7 +30,7 @@ class Agent:
             return self._explore()
 
     # places Agent in starting cell, resets velocity
-    def restartAgent(self) -> None:
+    def restartPosition(self) -> None:
         self.currentCell = self.startCell
 
 
@@ -56,7 +55,7 @@ class Agent:
     def getBestAction(self) -> CellAction:
 
         # list of actions
-        actions: list[CellAction] = self.qTable[self.currentCell]
+        actions: list[CellAction] = list(self.qTable[self.currentCell].values())
 
         # list of estimated returns
         estReturns: NDArray[np.float64] = np.array([action.estimatedReturn for action in actions])
@@ -70,7 +69,7 @@ class Agent:
     def getRandomAction(self) -> CellAction:
 
         # list of actions
-        actions: list[CellAction] = self.qTable[self.currentCell]
+        actions: list[CellAction] = list(self.qTable[self.currentCell].values())
 
         index: int = np.random.randint(0, len(actions))
 
@@ -80,35 +79,31 @@ class Agent:
     # enumerates each cell visited
     # prints
     def followBestPolicy(self, show:bool = False) -> list[Cell]:
-        raise NotImplementedError
-        self.restartAgent()
-        cells: list[Cell] = []
-        crashed:bool = False
 
-        count:int = 0
+        self.restartPosition()
+        cells: list[Cell] = []
+
+        pathCount:int = 0
 
         ####
         while True:
-            currCell:Cell = self.getCurrentCell()
-            cells.append(currCell)
+            """
+            - add current cell to path, including the finish cell
+            - if current cell is finished, break
+            - otherwise get next action and move
+            """
 
-            if crashed:
-                currCell.pathLabel = str("C")
-                break
+            cells.append(self.currentCell)
+            self.currentCell.pathLabel = str(pathCount)
 
-
-            currCell.pathLabel = str(count)
-
-            if currCell.type == CellType.FINISH:
-                print(f"finish cell, {currCell}")
+            if self.currentCell.type == CellType.FINISH:
+                print(f"finish cell, {self.currentCell}")
                 break
 
             action: CellAction = self.getBestAction()
-            self.updateVelocity(action)
-            crashed = self.moveAgent()
+            self.moveAgent(action)
 
-        
-            count += 1
+            pathCount += 1
         ####
 
         if show:
@@ -136,26 +131,22 @@ class Agent:
 
 # TESTING ONLY
 
-    def getQTable(self) -> dict[Cell, list[CellAction]]:
+    def getQTable(self) -> dict[Cell, dict[tuple[int, int], CellAction]]:
         return self.qTable
 
-    def getAction(self, cell:Cell, index:int) -> CellAction:
-        return self.qTable[cell][index]
+    def getAction(self, cell:Cell, coords:tuple[int, int]) -> CellAction:
+        return self.qTable[cell][coords]
 
 
 # private
 
-    def _createActionList(self) -> list[CellAction]:
-        directions: list[tuple[int, int]] = [(1,0), (-1,0), (0,1), (0,-1)]
-        return [CellAction(*val) for val in directions]
-    
+    def _createQTable(self) -> dict[Cell, dict[tuple[int, int], CellAction]]:
 
-    def _createQTable(self) -> dict[Cell, list[CellAction]]:
-
-        qTable: dict[Cell, list[CellAction]] = {}
-
+        qTable: dict[Cell, dict[tuple[int, int], CellAction]] = {}
+        
         for cell in self.grid.theGrid.flatten():
-            qTable[cell] = self._createActionList()
+            coords: list[tuple[int, int]] = self.grid.getValidCoords(cell)
+            qTable[cell] = {tup: CellAction(*tup) for tup in coords}
 
         return qTable
 

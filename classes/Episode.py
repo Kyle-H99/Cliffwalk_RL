@@ -10,7 +10,6 @@ class Episode:
     def addEvent(self, action:CellAction, reward:int) -> None:
         self.actions.append((action, reward))
             
-
     # uses first visit MC
     def updateMC(self) -> None:
 
@@ -26,7 +25,7 @@ class Episode:
 
             # assign return to action if action not seen
             if firstVisits[t]:
-                currAction.update(theReturn, self.learningRate)
+                currAction.updateMC(theReturn, self.learningRate)
 
     # used for MC
     def _getActionFirstVisits(self) -> list[bool]:
@@ -50,4 +49,4 @@ class Episode:
          return len(self.actions)  
 
     def __iter__(self):
-        return iter(self.actions) 
+        return iter(self.actions)
