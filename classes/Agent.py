@@ -29,25 +29,6 @@ class Agent:
         else:
             return self._explore()
 
-    # places Agent in starting cell, resets velocity
-    def restartPosition(self) -> None:
-        self.currentCell = self.startCell
-
-
-    # move the Agent with action
-    # updates self.currentCell
-    def moveAgent(self, action:CellAction) -> None:
-
-        # get new cell from our current action
-        newCell: Cell = self.grid.getNewCell(self.currentCell, action)
-
-        # update current cell
-        self.currentCell = newCell
-
-
-    def isFinished(self) -> bool:
-        return self.currentCell.type == CellType.FINISH
-
 
     def getEpsilon(self) -> float:
         return self.epsilon
@@ -113,6 +94,30 @@ class Agent:
             cell.resetPathLabel()
 
         return cells
+
+# setters
+
+    # places Agent in starting cell, resets velocity
+    def restartPosition(self) -> None:
+        self.currentCell = self.startCell
+
+    def resetQTable(self) -> None:
+        self.qTable = self._createQTable()
+
+    # move the Agent with action
+    # updates self.currentCell
+    def moveAgent(self, action:CellAction) -> None:
+
+        # get new cell from our current action
+        newCell: Cell = self.grid.getNewCell(self.currentCell, action)
+
+        # update current cell
+        self.currentCell = newCell
+
+
+    def isFinished(self) -> bool:
+        return self.currentCell.type == CellType.FINISH
+
 
 
 # TESTING METHODS

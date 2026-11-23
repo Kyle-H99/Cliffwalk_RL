@@ -37,7 +37,7 @@ class TestAgent(unittest.TestCase):
         self.agent.moveAgent(CellAction(1,0))
 
         #
-        end = self.cliffwalk.theGrid[2][2]
+        end = self.cliffwalk.theGrid[1][2]
 
         self.assertEqual(self.agent.currentCell, end)
         self.assertEqual(self.agent.currentCell.type, CellType.SAFE)
@@ -76,6 +76,7 @@ class TestAgent(unittest.TestCase):
 
     def test_breaksTies(self):
 
+        self.agent.currentCell = self.cliffwalk.theGrid[1][1]
         self.agent.getBestAction()
 
         actions: list[CellAction] = list(self.table[self.agent.getCurrentCell()].values())
@@ -97,7 +98,7 @@ class TestAgent(unittest.TestCase):
         self.assertEqual(action.vertical, 1)
         self.assertEqual(action.estimatedReturn, 100)
 
-    def test_bestPolicy1(self):
+    def test_bestPolicy1QReset(self):
 
         # create a path
         # set returns on path such that an agent following the best policy would follow it 
@@ -131,3 +132,10 @@ class TestAgent(unittest.TestCase):
         for i in range(len(bestPath)):
             self.assertEqual(path[i], bestPath[i])
 
+        # check if table reset works
+        self.agent.resetQTable()
+
+        for cell in self.cliffwalk.theGrid.flatten():
+            theActions:list[CellAction] = list(self.agent.getQTable()[cell].values())
+            for action in theActions:
+                self.assertEqual(action.estimatedReturn, 0)

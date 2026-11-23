@@ -115,15 +115,48 @@ def generateEpisodeQLearning(agent:Agent, discountRate:float, learningRate:float
         # update current action
         action.updateTD(reward=thisReward, theReturn=bootstrappedReturn, discountRate=discountRate, learningRate=learningRate)
 
-def trainSingleAgent(func:Callable[..., Episode], loops:int, params: dict[str, object]) -> list[int]:
+def trainSingleAgent(func:Callable[..., Episode], loops:int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
+    """
+    - first array is the number of steps per episode, dimension= 1 X loops
+    - second array is sum of rewards per episode
+    """
+    steps: np.ndarray = np.empty((loops))
+    rewards: np.ndarray = np.empty((loops))
 
-    stepsPerEpisode: list[int] = []
-    for _ in range(loops):
-
+    for i in range(loops):
+ 
         episode: Episode = func(**params)
-        stepsPerEpisode.append(len(episode))
+        steps[i] = len(episode)
+        rewards[i] = episode.getSumOfRewards()
 
-    return stepsPerEpisode
+    return steps, rewards
+
+def trainAverageMultipleRuns(func:Callable[..., Episode], loops:int, sims:int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
+ 
+     steps: np.ndarray = np.empty((sims, loops))
+     rewards: np.ndarray = np.empty((sims, loops))
+     agent:Agent = params["agent"] #type:ignore
+ 
+     for sim in range(sims):
+ 
+        agent.resetQTable()
+
+        assert all(
+            action.estimatedReturn == 0.0
+            for actions in agent.qTable.values()
+            for action in actions.values()
+        ), f"Q-table not fully reset at sim {sim}"
+        
+
+        thisSteps, thisRewards = trainSingleAgent(func, loops, params)
+        steps[sim] = thisSteps
+        rewards[sim] = thisRewards
+ 
+     steps = steps.mean(axis=0)
+     rewards = rewards.mean(axis=0)
+ 
+     return steps, rewards
+
 
 def graphSeries(stepsPerEp: NDArray[np.float64], filename:str, graphTitle:str):
     data = pd.Series(stepsPerEp)
@@ -131,7 +164,7 @@ def graphSeries(stepsPerEp: NDArray[np.float64], filename:str, graphTitle:str):
     plt.plot(data.index, data.values)
     plt.xlabel("Episode")
     plt.ylabel("Steps per Episode")
-    plt.yscale("log")
+    # plt.yscale("log")
     plt.title(graphTitle)
     plt.ticklabel_format(style="plain", axis="x")
 

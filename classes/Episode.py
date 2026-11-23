@@ -50,3 +50,7 @@ class Episode:
 
     def __iter__(self):
         return iter(self.actions)
+
+    # get the rewards
+    def getSumOfRewards(self) -> int:
+        return sum([action[1] for action in self.actions])
