@@ -60,7 +60,8 @@ class TestSim(unittest.TestCase):
             "learningRate" : 0.1
         }
 
-        stepsPerEpisode: list[int] = trainSingleAgent(generateEpisodeMC, 5, params)
+        stepsPerEpisode:np.ndarray
+        stepsPerEpisode = trainSingleAgent(generateEpisodeMC, 5, params)[0]
 
         print(stepsPerEpisode)
 
@@ -71,7 +72,8 @@ class TestSim(unittest.TestCase):
             "learningRate" : 0.1
         }
 
-        stepsPerEpisode: list[int] = trainSingleAgent(generateEpisodeSarsa, 10, params)
+        stepsPerEpisode:np.ndarray
+        stepsPerEpisode = trainSingleAgent(generateEpisodeSarsa, 10, params)[0]
 
         print(stepsPerEpisode)
 
@@ -82,6 +84,7 @@ class TestSim(unittest.TestCase):
             "learningRate" : 0.1
         }
 
-        stepsPerEpisode: list[int] = trainSingleAgent(generateEpisodeQLearning, 10, params)
+        stepsPerEpisode:np.ndarray
+        stepsPerEpisode = trainSingleAgent(generateEpisodeQLearning, 10, params)[0]
 
         print(stepsPerEpisode)

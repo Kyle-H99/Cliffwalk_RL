@@ -22,13 +22,12 @@ class Agent:
     # getters
 
     # choose an action based on policy, and then updates velocity
-    def takeAction(self) -> CellAction:
+    def determineAction(self) -> CellAction:
 
         if np.random.uniform() < 1 - self.epsilon:
             return self.exploit()
         else:
             return self._explore()
-
 
     def getEpsilon(self) -> float:
         return self.epsilon
@@ -82,7 +81,7 @@ class Agent:
                 break
 
             action: CellAction = self.getBestAction()
-            self.moveAgent(action)
+            self.moveAgent(action.getCoords())
 
             pathCount += 1
         ####
@@ -106,10 +105,10 @@ class Agent:
 
     # move the Agent with action
     # updates self.currentCell
-    def moveAgent(self, action:CellAction) -> None:
+    def moveAgent(self, action:tuple[int,int]) -> None:
 
         # get new cell from our current action
-        newCell: Cell = self.grid.getNewCell(self.currentCell, action)
+        newCell: Cell = self.grid.getNewCell(self.currentCell, *action)
 
         # update current cell
         self.currentCell = newCell
@@ -150,7 +149,7 @@ class Agent:
         qTable: dict[Cell, dict[tuple[int, int], CellAction]] = {}
         
         for cell in self.grid.theGrid.flatten():
-            coords: list[tuple[int, int]] = self.grid.getValidCoords(cell)
+            coords: list[tuple[int, int]] = self.grid.getValidActionsFromCell(cell)
             qTable[cell] = {tup: CellAction(*tup) for tup in coords}
 
         return qTable

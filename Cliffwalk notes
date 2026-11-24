@@ -15,3 +15,21 @@ TD
 
 11-22 todo:
     - have training return the list of action and rewards, so i can graph both
+
+function approx
+    - what features do we want to learn? want to be able to generalize
+    - ideas:
+        - relative distance of all cliffs within a certain radius - learn to avoid them
+        - distance to finish 
+        - 
+
+todo: 11-23
+- work on the test class for new agent 
+- test the getFeatures()
+
+11-24
+    - i think feature vec should be a grid method. need to get the features of any cell, shouldn't depend on if the agent is there
+    - DONE
+    - now need to define actions for agent.
+
+    - test semigradsarsa 

@@ -33,8 +33,8 @@ class TestAgent(unittest.TestCase):
         # move down then right
 
         # set them
-        self.agent.moveAgent(CellAction(0,1))
-        self.agent.moveAgent(CellAction(1,0))
+        self.agent.moveAgent((0,1))
+        self.agent.moveAgent((1,0))
 
         #
         end = self.cliffwalk.theGrid[1][2]
@@ -46,7 +46,7 @@ class TestAgent(unittest.TestCase):
     def test_moveAgentRestart(self):
         
         # move to cliff
-        self.agent.moveAgent(CellAction(1,0))
+        self.agent.moveAgent((0,1))
 
         end:Cell = self.cliffwalk.theGrid[0][2]
         self.assertEqual(end.type, CellType.CLIFF)
@@ -110,9 +110,9 @@ class TestAgent(unittest.TestCase):
 
         # create a parallel array of returns, will update the q table and have agent follow
         # one less in size of path because we don't take an action on finish cell
-        actions:list[tuple[int,int]] = [(0,1)]
-        actions.extend([(1,0) for _ in range(10)])
-        actions.append((0,-1))
+        actions:list[tuple[int,int]] = [(1,0)]
+        actions.extend([(0,1) for _ in range(10)])
+        actions.append((-1,0))
 
 
         # update actions in agent's q table

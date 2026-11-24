@@ -29,6 +29,9 @@ class Cell:
     def getReward(self) -> int:
         return self.reward
 
+    def getCoords(self) -> tuple[int,int]:
+        return (self.row, self.col)
+
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Cell):

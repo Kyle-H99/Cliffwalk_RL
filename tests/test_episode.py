@@ -20,9 +20,9 @@ class TestEpisode(unittest.TestCase):
 
     def test_simpleMC(self):
 
-        a1:CellAction = CellAction(0,1)
-        a2:CellAction = CellAction(1,0)
-        a3:CellAction = CellAction(1,0)
+        a1:CellAction = CellAction(1,0)
+        a2:CellAction = CellAction(0,1)
+        a3:CellAction = CellAction(0,1)
 
         self.episode.addEvent(a1, -1)
         self.episode.addEvent(a2, -1)

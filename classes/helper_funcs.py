@@ -1,4 +1,5 @@
 from classes.Agent import Agent
+from classes.AgentFuncApprox import AgentFuncApprox
 from classes.Episode import Episode
 from classes.CellAction import CellAction
 from classes.globals import *
@@ -19,8 +20,8 @@ def generateEpisodeMC(agent:Agent, discountRate:float, learningRate:float) -> Ep
     while True:
 
         # follow the e-greedy policy
-        action: CellAction = agent.takeAction()
-        agent.moveAgent(action)
+        action: CellAction = agent.determineAction()
+        agent.moveAgent(action.getCoords())
 
         # get reward for arriving at new cell
         reward:int = agent.currentCell.reward
@@ -42,12 +43,12 @@ def generateEpisodeSarsa(agent:Agent, discountRate:float, learningRate:float) ->
 
     agent.restartPosition()
     episode:Episode = Episode(0,0) # only used for storing actions
-    action:CellAction = agent.takeAction()
+    action:CellAction = agent.determineAction()
 
     while True:
 
         # move according to policy
-        agent.moveAgent(action)
+        agent.moveAgent(action.getCoords())
 
         # get reward for moving to current state
         thisReward:int = agent.currentCell.reward
@@ -65,7 +66,7 @@ def generateEpisodeSarsa(agent:Agent, discountRate:float, learningRate:float) ->
             agent.restartPosition()
 
         # observe next action, don't move yet
-        nextAction:CellAction = agent.takeAction()
+        nextAction:CellAction = agent.determineAction()
 
         # get bootstrapped return
         bootstrappedReturn:float = nextAction.estimatedReturn
@@ -88,8 +89,8 @@ def generateEpisodeQLearning(agent:Agent, discountRate:float, learningRate:float
     while True:
 
         # move according to policy
-        action:CellAction = agent.takeAction()
-        agent.moveAgent(action)
+        action:CellAction = agent.determineAction()
+        agent.moveAgent(action.getCoords())
 
         # get reward for moving to current state
         thisReward:int = agent.currentCell.reward
@@ -157,6 +158,51 @@ def trainAverageMultipleRuns(func:Callable[..., Episode], loops:int, sims:int, p
  
      return steps, rewards
 
+def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, learningRate:float) -> list[float]:
+
+    episode:list[float] = []
+    weights:np.ndarray = np.zeros(7)
+    agent.restartPosition()
+    action:tuple[int,int] = agent.determineAction(weights)
+
+
+    while True:
+
+        # action value of current state and action
+        actionValue:float = agent.wrappedAgent.grid.getActionValue(agent.getCurrentCell(), action, agent.visionDistance, weights)
+
+        # move according to policy
+        agent.moveAgent(action)
+
+        # get reward for moving to current state
+        thisReward:int = agent.getCurrentCell().reward
+
+        # gradient
+        gradient:np.ndarray = agent.wrappedAgent.grid.getFeatureVector(agent.getCurrentCell(), agent.visionDistance)
+
+        episode.append(thisReward)
+
+        # if we finished, update the action that brought us here, return = 0
+        # end episode
+        if agent.getCurrentCell().type == CellType.FINISH:
+            weights = updateWeights(weights, learningRate, discountRate, thisReward, 0, actionValue, gradient)
+            return episode
+
+        # if at a boundary or cliff, restart car
+        if agent.getCurrentCell().type == CellType.CLIFF:
+            agent.restartPosition()
+
+        # observe next action, don't move yet
+        nextAction:tuple[int,int] = agent.determineAction(weights)
+
+        # get bootstrapped return
+        bootstrappedReturn:float = agent.wrappedAgent.grid.getActionValue(agent.getCurrentCell(), nextAction, agent.visionDistance, weights)
+
+        # update current action
+        weights = updateWeights(weights, learningRate, discountRate, thisReward, bootstrappedReturn, actionValue, gradient)
+
+        # update action for next loop
+        action = nextAction
 
 def graphSeries(stepsPerEp: NDArray[np.float64], filename:str, graphTitle:str):
     data = pd.Series(stepsPerEp)
@@ -170,3 +216,9 @@ def graphSeries(stepsPerEp: NDArray[np.float64], filename:str, graphTitle:str):
 
     plt.savefig(f"./figs/{filename}.pdf", bbox_inches="tight")
     plt.show()
+
+def updateWeights(weights:np.ndarray, learningRate:float, discountRate:float, reward:int, bootstrappedReturn:float, actionValue:float, gradient:np.ndarray) -> np.ndarray:
+
+    newWeights:np.ndarray = weights + learningRate * (reward + discountRate * bootstrappedReturn - actionValue) * gradient
+
+    return newWeights
