@@ -132,6 +132,26 @@ def trainSingleAgent(func:Callable[..., Episode], loops:int, params: dict[str, o
 
     return steps, rewards
 
+def trainSemiGradSarsa(loops:int, params:dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
+
+    stepsPerEpisode:np.ndarray = np.empty(loops)
+    rewardsPerEpisode:np.ndarray = np.empty(loops)
+
+    for i in range(loops):
+
+        if i > 0:
+            assert np.any(params["weights"] != 0)
+
+        rewards:list[float] = generateEpisodeSemiGradSarsa(params["agent"], params["discountRate"], params["learningRate"], params["weights"]) #type:ignore
+
+        stepsPerEpisode[i] = len(rewards)
+        rewardsPerEpisode[i] = sum(rewards)
+
+        print(f"episode {i} done")
+
+    return stepsPerEpisode, rewardsPerEpisode
+
+
 def trainAverageMultipleRuns(func:Callable[..., Episode], loops:int, sims:int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
  
      steps: np.ndarray = np.empty((sims, loops))
@@ -158,15 +178,19 @@ def trainAverageMultipleRuns(func:Callable[..., Episode], loops:int, sims:int, p
  
      return steps, rewards
 
-def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, learningRate:float) -> list[float]:
+def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, learningRate:float, weights:np.ndarray) -> list[float]:
+    """
+    - returns a list of rewards
+    - learns with given weights, does not reset them
+    """
 
     episode:list[float] = []
-    weights:np.ndarray = np.zeros(7)
     agent.restartPosition()
-    action:tuple[int,int] = agent.determineAction(weights)
-
+    action:tuple[int,int] = agent.determineAction(weights)    
 
     while True:
+
+        # print(f"current cell {agent.getCurrentCell()}, action: {action}")
 
         # action value of current state and action
         actionValue:float = agent.wrappedAgent.grid.getActionValue(agent.getCurrentCell(), action, agent.visionDistance, weights)
@@ -185,7 +209,7 @@ def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, lear
         # if we finished, update the action that brought us here, return = 0
         # end episode
         if agent.getCurrentCell().type == CellType.FINISH:
-            weights = updateWeights(weights, learningRate, discountRate, thisReward, 0, actionValue, gradient)
+            updateWeights(weights, learningRate, discountRate, thisReward, 0, actionValue, gradient)
             return episode
 
         # if at a boundary or cliff, restart car
@@ -199,7 +223,7 @@ def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, lear
         bootstrappedReturn:float = agent.wrappedAgent.grid.getActionValue(agent.getCurrentCell(), nextAction, agent.visionDistance, weights)
 
         # update current action
-        weights = updateWeights(weights, learningRate, discountRate, thisReward, bootstrappedReturn, actionValue, gradient)
+        updateWeights(weights, learningRate, discountRate, thisReward, bootstrappedReturn, actionValue, gradient)
 
         # update action for next loop
         action = nextAction
@@ -217,8 +241,9 @@ def graphSeries(stepsPerEp: NDArray[np.float64], filename:str, graphTitle:str):
     plt.savefig(f"./figs/{filename}.pdf", bbox_inches="tight")
     plt.show()
 
-def updateWeights(weights:np.ndarray, learningRate:float, discountRate:float, reward:int, bootstrappedReturn:float, actionValue:float, gradient:np.ndarray) -> np.ndarray:
+def updateWeights(weights:np.ndarray, learningRate:float, discountRate:float, reward:int, bootstrappedReturn:float, actionValue:float, gradient:np.ndarray) -> None:
+    """
+    updates weights in place
+    """
 
-    newWeights:np.ndarray = weights + learningRate * (reward + discountRate * bootstrappedReturn - actionValue) * gradient
-
-    return newWeights
+    weights[:] = weights + learningRate * (reward + discountRate * bootstrappedReturn - actionValue) * gradient

@@ -40,13 +40,14 @@ class AgentFuncApprox:
 
     def getRandomAction(self) -> tuple[int,int]:
 
-        return random.choice(Grid_NxN.DIRECTIONS)
+        validMoves:list[tuple[int, int]] = self.wrappedAgent.grid.getValidActionsFromCell(self.getCurrentCell())
+        return random.choice(validMoves)
 
     # follows best policy from start cell with vel
     # enumerates each cell visited
     # prints
-    def followBestPolicy(self, show:bool = False) -> list[Cell]:
-        raise NotImplementedError
+    def followBestPolicy(self, show:bool, weights:np.ndarray) -> list[Cell]:
+
         self.restartPosition()
         cells: list[Cell] = []
 
@@ -60,21 +61,21 @@ class AgentFuncApprox:
             - otherwise get next action and move
             """
 
-            cells.append(self.currentCell)
-            self.currentCell.pathLabel = str(pathCount)
+            cells.append(self.getCurrentCell())
+            self.getCurrentCell().pathLabel = str(pathCount)
 
-            if self.currentCell.type == CellType.FINISH:
-                print(f"finish cell, {self.currentCell}")
+            if self.getCurrentCell().type == CellType.FINISH:
+                print(f"finish cell, {self.getCurrentCell()}")
                 break
 
-            action: CellAction = self.getBestAction()
+            action:tuple[int,int] = self.getBestAction(weights)
             self.moveAgent(action)
 
             pathCount += 1
         ####
 
         if show:
-            self.grid.showStates()
+            self.wrappedAgent.grid.showStates()
 
         for cell in cells:
             cell.resetPathLabel()

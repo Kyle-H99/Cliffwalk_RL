@@ -50,8 +50,8 @@ class TestAgentFunc(unittest.TestCase):
         #
         end = self.cliffwalk.theGrid[1][2]
 
-        self.assertEqual(self.agent.currentCell, end)
-        self.assertEqual(self.agent.currentCell.type, CellType.SAFE)
+        self.assertEqual(self.agent.getCurrentCell(), end)
+        self.assertEqual(self.agent.getCurrentCell().type, CellType.SAFE)
 
 
     def test_moveAgentRestart(self):
@@ -62,10 +62,10 @@ class TestAgentFunc(unittest.TestCase):
         end:Cell = self.cliffwalk.theGrid[0][2]
         self.assertEqual(end.type, CellType.CLIFF)
         self.assertEqual(end.reward, -100)
-        self.assertEqual(self.agent.currentCell, end)
+        self.assertEqual(self.agent.getCurrentCell(), end)
 
         self.agent.restartPosition()
-        self.assertEqual(self.agent.currentCell, self.start)
+        self.assertEqual(self.agent.getCurrentCell(), self.start)
 
 
     def test_isfinished(self):
@@ -76,7 +76,7 @@ class TestAgentFunc(unittest.TestCase):
 
     def test_breaksTies(self):
 
-        self.agent.currentCell = self.cliffwalk.theGrid[1][1]
+        self.agent.wrappedAgentcurrentCell = self.cliffwalk.theGrid[1][1]
         self.agent.getBestAction()
 
         actions: list[CellAction] = list(self.table[self.agent.getCurrentCell()].values())

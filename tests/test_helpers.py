@@ -1,5 +1,6 @@
 from classes.Grid import *
 from classes.Agent import *
+from classes.AgentFuncApprox import AgentFuncApprox
 from classes.Episode import *
 from classes.helper_funcs import *
 import unittest
@@ -21,6 +22,8 @@ class TestSim(unittest.TestCase):
         self.finish:Cell = self.cliffwalk.theGrid[0][11]
         self.agent:Agent = Agent(self.start, 0.1, self.cliffwalk)
         self.table: dict[Cell, dict[tuple[int, int], CellAction]] = self.agent.getQTable()
+
+        self.agentFunc:AgentFuncApprox = AgentFuncApprox(self.start, 0.1, self.cliffwalk, 5)
 
     def test_MC(self):
 
@@ -88,3 +91,24 @@ class TestSim(unittest.TestCase):
         stepsPerEpisode = trainSingleAgent(generateEpisodeQLearning, 10, params)[0]
 
         print(stepsPerEpisode)
+
+    def test_singleSemiGrad(self):
+
+        semiGradrewardsPerEpisode:list[float] = generateEpisodeSemiGradSarsa(self.agentFunc, 1.0, 0.1, np.zeros(7))
+        print(len(semiGradrewardsPerEpisode))
+
+    def test_multipleSemiGrad(self):
+
+        params: dict[str, object] = {
+            "agent": self.agentFunc,
+            "discountRate" : 1,
+            "learningRate" : 0.1,
+            "weights" : np.zeros(7)
+        }
+
+        steps, rewards = trainSemiGradSarsa(10, params)
+
+        print(f"steps: {steps}")
+        print(f"rewards: {rewards}")
+        print(f"weights: {params["weights"]}")
+
