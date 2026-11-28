@@ -145,7 +145,7 @@ class TestGrid(unittest.TestCase):
 
         featuresND:np.ndarray = self.cliffwalk.getFeatureVector(self.start, 5)
 
-        self.assertEqual(featuresND.size, 7)
+        self.assertEqual(featuresND.size, 8)
         self.assertEqual(featuresND[0], 1)
 
         # up down right left
@@ -156,7 +156,10 @@ class TestGrid(unittest.TestCase):
 
         # rows and cols to finish
         self.assertEqual(featuresND[5], 0)
-        self.assertEqual(featuresND[6], 10)
+        self.assertEqual(featuresND[6], 10/10)
+
+        # cliff
+        self.assertEqual(featuresND[7], 0)
 
     def test_featureVectorMiddle(self):
 
@@ -174,7 +177,7 @@ class TestGrid(unittest.TestCase):
 
         featuresND:np.ndarray = self.cliffwalk.getFeatureVector(self.cliffwalk.theGrid[2][6], 5)
 
-        self.assertEqual(featuresND.size, 7)
+        self.assertEqual(featuresND.size, 8)
         self.assertEqual(featuresND[0], 1)
 
         # increase row, decrease row, inc col, dec col
@@ -184,12 +187,12 @@ class TestGrid(unittest.TestCase):
         self.assertEqual(featuresND[4], 1)
 
         # rows and cols to finish
-        self.assertEqual(featuresND[5], 2)
-        self.assertEqual(featuresND[6], 5)
+        self.assertEqual(featuresND[5], 2/10)
+        self.assertEqual(featuresND[6], 5/10)
 
     def test_actionRewardMapStart(self):
 
-        weights:np.ndarray = np.ones(7)
+        weights:np.ndarray = np.ones(8)
         map:dict[tuple[int,int], float] = self.cliffwalk.getMapActionValues(self.start, 5, weights)
 
         compareKeys:set[tuple[int,int]] = set(((0,-1),(1,0),(0,1)))
@@ -197,14 +200,14 @@ class TestGrid(unittest.TestCase):
 
         # first features going left
         features:np.ndarray = self.cliffwalk.getFeatureVector(self.cliffwalk.theGrid[0][0], 5)
-        self.assertEqual(np.dot(weights, features), sum([1, 0, 0, 1/2, 0, 0, 11]))
+        self.assertEqual(np.dot(weights, features), sum([1, 0, 0, 1/2, 0, 0/10, 11/10, 0]))
 
         # features right
         features:np.ndarray = self.cliffwalk.getFeatureVector(self.cliffwalk.theGrid[0][2], 5)
-        self.assertEqual(np.dot(weights, features), sum([1, 0, 0, 1, 0, 0, 9]))
+        self.assertEqual(np.dot(weights, features), sum([1, 0, 0, 1, 0, 0/10, 9/10, 1]))
 
         # down
         features:np.ndarray = self.cliffwalk.getFeatureVector(self.cliffwalk.theGrid[1][1], 5)
-        self.assertEqual(np.dot(weights, features), sum([1, 0, 0, 0, 0, 1, 10]))
+        self.assertEqual(np.dot(weights, features), sum([1, 0, 0, 0, 0, 1/10, 10/10, 0]))
 
 

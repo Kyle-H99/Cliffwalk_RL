@@ -33,3 +33,11 @@ todo: 11-23
     - now need to define actions for agent.
 
     - test semigradsarsa 
+
+11-25
+
+- i think i can still use the episode object for func approx, but need to store something different than CellAction objects
+
+***
+- consider using a queue to hold a rolling sequence of the n most recent actions. as actions are pushed, accumulate reward. then, after n actions have been pushed, start popping and updating popped action with the discounted return + reward. when arrived at finish, pop and update remaining without bootstrapping? do it out 
+    - might just be a way to do MC. still need bootstrapped vals for TD

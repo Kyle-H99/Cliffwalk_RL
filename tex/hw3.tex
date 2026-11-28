@@ -1,53 +1,127 @@
-\doheading{2}{title}{HW 2}
+\doheading{2}{title}{HW 3}
 
-\textbf{Introduction}   
+\newcommand{\unknown}[1]{#1\xspace}
 
-This homework assignment goes through several experiments involving an agent learning the optimal way to traverse a gridworld. The first experiment implements a racetrack gridworld, where the racecar learns the optimal policy for reaching a finishing state in the least amount of steps possible, while avoiding boundaries. This gridworld follows the design as specified in Sutton and Barto exercise 5.12 and involves comparing two agents with varying epsilon and learning rate parameters. In Part 2, an agent is trained while sharing the same gridworld with a car following the optimal policy learned in Part 1. Here, the car will learn to navigate the griworld with the added ability to know the relative position of the other car. In Part 3, a new gridworld is designed, and a Monte Carlo learning algorithm is compared with a Sarsa TD algorithm.
+\textbf{\large Introduction}   
+
+This homework assignment goes through several experiments involving an agent learning the optimal way to traverse a gridworld using various RL algorithms. Part one investigates two one-step TD algorithms, Sarsa and Q learning. Average steps per episode and average sum of rewards per episode are compared, as well as the optmial policy of an agent learning each algorithm. \unknown{Finish with other parts}.
 
 
 \qn{1}
 
-Experiment one examines the results of an agent learning the optimal route from a starting cell to a finish cell in a gridworld. The car maintains a velocity, and in each state, chooses an action which is defined as a movement in the horizonal and vertical directions. The action is then applied to the velocity, allowing the agent to choose to speed up or slow down. Velocity must be non-negative, and the options for actions take the range of [-1, 1] for both directions. The agent decides on which reward to chose based on an $\epsilon$ - greedy policy. After it chooses an action, it updates its velocity and then moves to the next cell as dictated by that velocity. The car is assumed to "teleport" to the next cell, which can be thought of as jumping over any obstacles. This new cell may either be a valid track cell, a boundary cell, or an off-grid cell. In the case of a valid cell, the car's current cell updates to become the new cell it moved to. Otherwise, the car restarts to one of the starting cells, its velocity is reset to zero, and the episode continues. An episode is deemed to be finished when a car lands on a finishing cell. 
+This exercise examines the results of an agent following a Sarsa learning algorithm, and a Q learning algorithm. Sarsa is a on on-policy, TD control algorithm for finding an optimal policy through state-actions. The agent takes an action, and observes the reward and next state. Rather than waiting for the episode to end, it estimates the return by the sum of the reward and discounted estimated value of the next state action according to the policy. This is known as ``bootstrapping'' the return. Q learning also uses a boostrapped return, but rather than choosing the state-action according to the policy, it chooses the maximum state-action value from the next state. This makes the algorithm off-policy since the actual next state-action is not observed. 
 
-The reward for all actions is initialized to 0, and the enviromnet returns a reward of -1 for entry into any cell. This way, agents are incentivized to explore quickly at the begining while little to no information is available, since the default actions will look better than any learned action. The discount rate used is 1,  ie no discounting is applied. The Q table is implemented as a hash table, where keys are the agent's current velocity and cell, and the hash return is a possibe acceleration. Below is the first-visist MC control algorithm used for this problem: 
+The below graphics depict the Sarsa and Q-learning algorithms implemented:
 
-\includegraphics[width=0.7\linewidth]{"../figs/First_visit_MC_algo.png"}
+\begin{center}
+    \includegraphics[width=0.7\linewidth]{"../figs/sarsa.png"}
+\end{center}
 
-The soft policy follows an $\epsilon$ greedy policy. However, instead of updating the Q table by averaging rewards, I use learning update using the following formula:
-
-\begin{equation}
-    \begin{aligned}
-        &updatedReward_{state, velocity} = \\
-        &currentReward_{state, velocity} + \\
-        &alpha * (Return_t - currentReward_{state, velocity})
-    \end{aligned}
-\end{equation}
-
-Where $\alpha$ is a real number. This equation "nudges" the estimated reward in the direction of the reward observed from the environment. Only the first state-action encountered in an episode is updated.
+\begin{center}
+    \includegraphics[width=0.7\linewidth]{"../figs/Q-learning.png"}
+\end{center}
 
 \pagebreak
 
-The gridworld I chose for this problem is represented in the following 2D grid. 
+
+Both agents trained with these algorithms use a learning rate of $\alpha = 0.1$ and an exploration rate of $\epsilon = 0.1$. 
+
+The gridworld for this problem is represented in the following 2D grid:
 
 \vspace{2em}
 
+% cliffwalk diagram
 \begin{center}
-\captionof*{figure}{Racetrack gridworld Diagram}
+\captionof*{figure}{Cliffwalk Gridworld Diagram}
 \begin{BVerbatim}[fontsize=\large]
-#   #   #   #   #   #   #   #   #   # 
-#   S   .   .   .   .   .   .   .   # 
-#   .   .   .   .   #   #   .   .   # 
-#   .   .   .   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   .   .   .   .   .   .   .   F   # 
-#   .   .   .   .   .   .   .   F   # 
-#   #   #   #   #   #   #   #   #   #
+S   C   C   C   C   C   C   C   C   C   F 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   .
 \end{BVerbatim}
-\captionof{figure}{The $10\times10$ racetrack. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells. The two cars start in the (1,1) cell.}
-\label{fig:racetrack}
+\captionof{figure}{The cliffwalk gridworld. `S' is the start cell, `F' is the finish cell, and `C' are cliffs.}
+\label{fig:cliffwalk}
 \end{center}
+
+The agent may move up, down, left, or right one cell unless those movements lead to an out of bounds index. The reward for transitioning to a non-cliff cell is -1, while landing on a cliff rewards -100. If the agent lands on a cliff, the agent is sent back to the start and the episode continues. The episode ends once the agent reaches the finish cell. 
+
+
+\textbf{\large Results}
+
+Below are the results of training two agents, one on Sarsa and the other on Q learning. 
+
+\newcommand{\episodes}{\ensuremath{5,000}\xspace}
+\newcommand{\simulations}{\ensuremath{20}\xspace}
+\newcommand{\alphaParam}{\ensuremath{0.1}\xspace}
+\newcommand{\epsilonParam}{\ensuremath{0.1}\xspace}
+
+% steps per ep sarsa
+\begin{center}
+    \includegraphics{"../figs/sarsa_steps_q1.pdf"}
+    \captionof{figure}{Results of \episodes episodes of training. Results are averaged over \simulations independent simlations of \episodes episodes each. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
+\end{center}
+
+% steps per ep Q
+\begin{center}
+    \includegraphics{"../figs/Q_steps_q1.pdf"}
+    \captionof{figure}{Results of \episodes episodes of training. Results are averaged over \simulations independent simlations of 1,000 episodes each. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
+\end{center}
+
+
+% sum of rewards sarsa
+\begin{center}
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/sarsa_rewards_all_q1.pdf"}
+
+        \raggedright
+        \footnotesize Average sum of rewards over all \episodes episodes. Averaged over \simulations independent simlations.
+    \end{minipage}
+    \hspace{0.5em}%
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/sarsa_rewards_subset_q1.pdf"}
+
+        \raggedright
+        \footnotesize Average sum of rewards over episodes 200:2000 inclusive. Averaged over \simulations independent simlations.
+    \end{minipage}
+
+    \captionof{figure}{Mean sum of rewards with sarsa algorithm. Left hand graph results over all episodes. Right hand graph shows results for a smaller subset of episodes to better show convergence of rewards.}
+\end{center}
+
+% sum of rewards Q learning
+\begin{center}
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Q_rewards_all_q1.pdf"}
+
+        \raggedright
+        \footnotesize Average sum of rewards over all \episodes episodes. Averaged over \simulations  independent simlations.
+    \end{minipage}
+    \hspace{0.5em}%
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Q_rewards_subset_q1.pdf"}
+
+        \raggedright
+        \footnotesize Average sum of rewards over episodes 200:2000 inclusive. Averaged over \simulations independent simlations.
+    \end{minipage}
+
+    \captionof{figure}{Mean sum of rewards with Q learning  algorithm. Left hand graph shows results over all episodes. Right hand graph shows results for a smaller subset of episodes to better show convergence of rewards.}
+\end{center}
+
+
+\textbf{\large Discussion}
+
+
+
+
+
+
+
+
 
 \pagebreak
 
@@ -179,7 +253,7 @@ For the third experiement, a new gridworld was created which expanded upon the o
 Below is the algorithm used for one-step Sarsa:
 
 
-\includegraphics[width=0.7\linewidth]{"../figs/sarsa_algo.png"}
+% \includegraphics[width=0.7\linewidth]{"../figs/sarsa_algo.png"}
 
 
 Below is a depiction of the new gridword, where "M" cells are mud patches, "R" cells boost in the horizontal direction, and "T" is a teleporting cell. No additional rewards or punishments are given for entering these cells, only the car's velocity is changed.

@@ -4,23 +4,23 @@
 class CellAction:
     def __init__(self, x:int, y:int) -> None:
 
-        self.horizontal:int = x
-        self.vertical:int = y
+        self.rowMove:int = x
+        self.colMove:int = y
         self.estimatedReturn: float = 0.0
     
-    def updateMC(self, reward: float, learningRate:float):
+    def updateMC(self, theReturn: float, learningRate:float):
 
         # update action
-        self.estimatedReturn: float  = self.estimatedReturn + learningRate * (reward -  self.estimatedReturn)
+        self.estimatedReturn: float  = self.estimatedReturn + learningRate * (theReturn -  self.estimatedReturn)
 
     def updateTD(self, reward:int, theReturn:float, learningRate:float, discountRate:float) -> None:
         
         self.estimatedReturn: float  = self.estimatedReturn + learningRate * (reward + discountRate * theReturn -  self.estimatedReturn)
 
     def getCoords(self) -> tuple[int, int]:
-        return (self.horizontal, self.vertical)
+        return (self.rowMove, self.colMove)
 
 
     def __str__(self) -> str:
-        return f"A: ({self.horizontal}, {self.vertical}), R: {self.estimatedReturn} "
+        return f"A: ({self.rowMove}, {self.colMove}), R: {self.estimatedReturn} "
 

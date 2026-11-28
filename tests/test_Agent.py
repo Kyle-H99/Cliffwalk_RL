@@ -94,8 +94,8 @@ class TestAgent(unittest.TestCase):
 
         action:CellAction = self.agent.getBestAction()
 
-        self.assertEqual(action.horizontal, 0)
-        self.assertEqual(action.vertical, 1)
+        self.assertEqual(action.rowMove, 0)
+        self.assertEqual(action.colMove, 1)
         self.assertEqual(action.estimatedReturn, 100)
 
     def test_bestPolicy1QReset(self):

@@ -65,7 +65,7 @@ class Grid_NxN:
     
     def getValidActionsFromCell(self, cell: Cell) -> list[tuple[int, int]]:
         """
-        - returns the (horizontal, vertical) moves from this cell that stay inside the grid
+        - returns the (rowMoves, colMoves) moves from this cell that stay inside the grid
         """
         valid: list[tuple[int, int]] = []
 
@@ -93,7 +93,6 @@ class Grid_NxN:
         # should never have OOB cells here
         if self.isOOB(row, col):
             raise Exception("oob cell")
-            return CellFactory.makeCell("OOB", row, col)
 
         # get the destination cell
         destination: Cell = self.theGrid[row][col]
@@ -110,6 +109,7 @@ class Grid_NxN:
     def getCliffDistanceWeighted(self, start:Cell, action:tuple[int,int], dist:int) -> float:
         """
         - given a direction and distance, returns the distance to the nearest cliff within that distance.
+        - weight is 1 / distance. This makes it so the model deems closer cliffs more dangerous than further away cliffs. Going from a distance of 2 to 1 should have more weight than from 4 to 5.
         - if no cliff detected, returns 0
         """
 
@@ -129,7 +129,7 @@ class Grid_NxN:
             currCell = self.getNewCell(currCell, *actionND)
 
             if currCell.type == CellType.CLIFF:
-                return 1/ (i + 1)
+                return 1 / (i + 1) # + 1 because 0 indexed
 
         return 0
 
@@ -157,9 +157,14 @@ class Grid_NxN:
 
         bias:float = 1.0
         distsCliffs:list[float] = ([self.getCliffDistanceWeighted(cell, coord, visionDistance) for coord in Grid_NxN.DIRECTIONS])
-        distsFinish:tuple[int,int] = self.getDistancesToFinish(cell)
+        distsFinish:np.ndarray = np.array(self.getDistancesToFinish(cell))
 
-        result:np.ndarray = np.array([bias, *distsCliffs, *distsFinish])
+        # try dividing the distances to finish by 10 to make same size as dist to cliffs
+        distsFinish = distsFinish / 10
+
+        result:np.ndarray = np.array(
+            [bias, *distsCliffs, *distsFinish, cell.type == CellType.CLIFF]
+        )
         return result
 
     # used by agent to choose actions
@@ -175,7 +180,6 @@ class Grid_NxN:
 
         return map
 
-    # used to create dict of actions to rewards
     def getActionValue(self, cell:Cell, action:tuple[int, int], visionDistance:int, weights:np.ndarray) -> float:
 
         newCell:Cell = self.getNewCell(cell, *action)

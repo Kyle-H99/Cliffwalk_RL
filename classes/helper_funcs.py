@@ -8,6 +8,7 @@ import numpy as np
 from numpy.typing import NDArray
 import matplotlib.pyplot as plt
 from collections.abc import Callable
+from matplotlib.ticker import MaxNLocator
 
 def generateEpisodeMC(agent:Agent, discountRate:float, learningRate:float) -> Episode:
     """
@@ -132,17 +133,17 @@ def trainSingleAgent(func:Callable[..., Episode], loops:int, params: dict[str, o
 
     return steps, rewards
 
-def trainSemiGradSarsa(loops:int, params:dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
+def trainSemiGradSarsa(episodes:int, params:dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
 
-    stepsPerEpisode:np.ndarray = np.empty(loops)
-    rewardsPerEpisode:np.ndarray = np.empty(loops)
+    stepsPerEpisode:np.ndarray = np.empty(episodes)
+    rewardsPerEpisode:np.ndarray = np.empty(episodes)
 
-    for i in range(loops):
+    for i in range(episodes):
 
         if i > 0:
             assert np.any(params["weights"] != 0)
 
-        rewards:list[float] = generateEpisodeSemiGradSarsa(params["agent"], params["discountRate"], params["learningRate"], params["weights"]) #type:ignore
+        rewards:list[float] = generateEpisodeSemiGradSarsa(**params) #type:ignore
 
         stepsPerEpisode[i] = len(rewards)
         rewardsPerEpisode[i] = sum(rewards)
@@ -228,15 +229,20 @@ def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, lear
         # update action for next loop
         action = nextAction
 
-def graphSeries(stepsPerEp: NDArray[np.float64], filename:str, graphTitle:str):
-    data = pd.Series(stepsPerEp)
 
-    plt.plot(data.index, data.values)
+
+def graphSeries(data: NDArray[np.float64], filename:str, graphTitle:str, yLabel:str):
+    dataSeries = pd.Series(data)
+
+    plt.plot(dataSeries.index, dataSeries.values)
     plt.xlabel("Episode")
-    plt.ylabel("Steps per Episode")
+    plt.ylabel(yLabel)
     # plt.yscale("log")
     plt.title(graphTitle)
     plt.ticklabel_format(style="plain", axis="x")
+
+    #plt.gca().xaxis.set_major_locator(MaxNLocator(nbins=10))
+    #plt.gca().yaxis.set_major_locator(MaxNLocator(nbins=10))
 
     plt.savefig(f"./figs/{filename}.pdf", bbox_inches="tight")
     plt.show()

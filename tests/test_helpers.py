@@ -94,7 +94,7 @@ class TestSim(unittest.TestCase):
 
     def test_singleSemiGrad(self):
 
-        semiGradrewardsPerEpisode:list[float] = generateEpisodeSemiGradSarsa(self.agentFunc, 1.0, 0.1, np.zeros(7))
+        semiGradrewardsPerEpisode:list[float] = generateEpisodeSemiGradSarsa(self.agentFunc, 1.0, 0.1, np.zeros(8))
         print(len(semiGradrewardsPerEpisode))
 
     def test_multipleSemiGrad(self):
@@ -103,7 +103,7 @@ class TestSim(unittest.TestCase):
             "agent": self.agentFunc,
             "discountRate" : 1,
             "learningRate" : 0.1,
-            "weights" : np.zeros(7)
+            "weights" : np.zeros(8)
         }
 
         steps, rewards = trainSemiGradSarsa(10, params)
