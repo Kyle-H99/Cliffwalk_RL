@@ -41,3 +41,10 @@ todo: 11-23
 ***
 - consider using a queue to hold a rolling sequence of the n most recent actions. as actions are pushed, accumulate reward. then, after n actions have been pushed, start popping and updating popped action with the discounted return + reward. when arrived at finish, pop and update remaining without bootstrapping? do it out 
     - might just be a way to do MC. still need bootstrapped vals for TD
+
+- Update 11-29: this makes things more complicated. keep as is
+
+
+11-29
+Improvements for next time:
+    - decouple grid and agent. example, getting the reward should me a grid method, pass in the coords of the agent's current cell. agent doesn't need to have a reference to the board.

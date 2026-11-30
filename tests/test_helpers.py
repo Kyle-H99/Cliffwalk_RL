@@ -3,6 +3,7 @@ from classes.Agent import *
 from classes.AgentFuncApprox import AgentFuncApprox
 from classes.Episode import *
 from classes.helper_funcs import *
+from classes.AgentDecayEp import AgentDecayEp
 import unittest
 
 class TestSim(unittest.TestCase):
@@ -111,4 +112,61 @@ class TestSim(unittest.TestCase):
         print(f"steps: {steps}")
         print(f"rewards: {rewards}")
         print(f"weights: {params["weights"]}")
+
+    def test_decayingMC(self):
+
+        start = 0.3
+        floor = 0.01
+        targetEpisode = 400
+        decayRate = (floor / start) ** (1 / targetEpisode)
+
+        self.decaying:AgentDecayEp = AgentDecayEp(self.start, 0.3, self.cliffwalk, decayRate)
+
+        for i in range(400):
+            self.assertAlmostEqual(self.decaying.epsilon, start * decayRate**i, 10)
+            _ = generateEpisodeMC(self.decaying, 1.0, 0.1)
+
+        # stops decaying for last 100
+        for _ in range(400,501):
+            self.assertAlmostEqual(self.decaying.epsilon, start * decayRate**400, 10)
+            _ = generateEpisodeMC(self.decaying, 1.0, 0.1)
+
+    def test_decayingSarsa(self):
+
+        start = 0.3
+        floor = 0.01
+        targetEpisode = 400
+        decayRate = (floor / start) ** (1 / targetEpisode)
+
+        self.decaying:AgentDecayEp = AgentDecayEp(self.start, 0.3, self.cliffwalk, decayRate)
+
+
+        for i in range(400):
+            self.assertAlmostEqual(self.decaying.epsilon, start * decayRate**i, 10)
+            _ = generateEpisodeSarsa(self.decaying, 1.0, 0.1)
+
+    def test_simResetsDecay(self):
+
+        start = 0.3
+        floor = 0.01
+        targetEpisode = 400
+        decayRate = (floor / start) ** (1 / targetEpisode)
+
+        self.decaying:AgentDecayEp = AgentDecayEp(self.start, 0.3, self.cliffwalk, decayRate)
+
+        params:dict[str, object] = {
+            "agent" : self.decaying,
+            "learningRate" : 0.1,
+            "discountRate" : 1
+        }
+        
+        trainAverageMultipleRuns(generateEpisodeSarsa, episodes=1, sims=3, params=params)
+
+        # should only be discounted once, the sim reset then had 1 episode
+
+        self.assertEqual(self.decaying.epsilon, start * decayRate)
+
+
+
+
 

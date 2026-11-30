@@ -41,7 +41,7 @@ S   C   C   C   C   C   C   C   C   C   F
 .   .   .   .   .   .   .   .   .   .   . 
 .   .   .   .   .   .   .   .   .   .   .
 \end{BVerbatim}
-\captionof{figure}{The cliffwalk gridworld. `S' is the start cell, `F' is the finish cell, and `C' are cliffs.}
+\captionof{figure}{The cliffwalk gridworld. `S' is the start cell, `F' is the finish cell, `C' are cliffs, and `.' are cells the agent can move to.}
 \label{fig:cliffwalk}
 \end{center}
 
@@ -50,12 +50,13 @@ The agent may move up, down, left, or right one cell unless those movements lead
 
 \textbf{\large Results}
 
-Below are the results of training two agents, one on Sarsa and the other on Q learning. 
+Below are the results of training two agents, one trained with Sarsa and the other with Q learning. 
 
-\newcommand{\episodes}{\ensuremath{5,000}\xspace}
-\newcommand{\simulations}{\ensuremath{20}\xspace}
+\newcommand{\episodes}{\ensuremath{500}\xspace}
+\newcommand{\simulations}{\ensuremath{5}\xspace}
 \newcommand{\alphaParam}{\ensuremath{0.1}\xspace}
 \newcommand{\epsilonParam}{\ensuremath{0.1}\xspace}
+\newcommand{\subsetRange}{\ensuremath{[100:500]}\xspace}
 
 % steps per ep sarsa
 \begin{center}
@@ -66,7 +67,7 @@ Below are the results of training two agents, one on Sarsa and the other on Q le
 % steps per ep Q
 \begin{center}
     \includegraphics{"../figs/Q_steps_q1.pdf"}
-    \captionof{figure}{Results of \episodes episodes of training. Results are averaged over \simulations independent simlations of 1,000 episodes each. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
+    \captionof{figure}{Results of \episodes episodes of training. Results are averaged over \simulations independent simlations of \episodes episodes each. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
 \end{center}
 
 
@@ -85,7 +86,7 @@ Below are the results of training two agents, one on Sarsa and the other on Q le
         \includegraphics[width=\linewidth]{"../figs/sarsa_rewards_subset_q1.pdf"}
 
         \raggedright
-        \footnotesize Average sum of rewards over episodes 200:2000 inclusive. Averaged over \simulations independent simlations.
+        \footnotesize Average sum of rewards over episodes \subsetRange inclusive. Averaged over \simulations independent simlations.
     \end{minipage}
 
     \captionof{figure}{Mean sum of rewards with sarsa algorithm. Left hand graph results over all episodes. Right hand graph shows results for a smaller subset of episodes to better show convergence of rewards.}
@@ -106,19 +107,53 @@ Below are the results of training two agents, one on Sarsa and the other on Q le
         \includegraphics[width=\linewidth]{"../figs/Q_rewards_subset_q1.pdf"}
 
         \raggedright
-        \footnotesize Average sum of rewards over episodes 200:2000 inclusive. Averaged over \simulations independent simlations.
+        \footnotesize Average sum of rewards over episodes \subsetRange inclusive. Averaged over \simulations independent simlations.
     \end{minipage}
 
     \captionof{figure}{Mean sum of rewards with Q learning  algorithm. Left hand graph shows results over all episodes. Right hand graph shows results for a smaller subset of episodes to better show convergence of rewards.}
 \end{center}
 
+%% optimal policies
+
+% sarsa optimal path
+\begin{center}
+\captionof*{figure}{Sarsa Agent Optimal Policy}
+\begin{BVerbatim}[fontsize=\large]
+0   C   C   C   C   C   C   C   C   C  14 
+1   .   .   .   .   .   .   .   .   .  13 
+2   3   4   5   6   7   8   9  10  11  12 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   .
+\end{BVerbatim}
+\captionof{figure}{Optimal policy of Sarsa agent after \episodes training episodes. Optimal policy is defined as taking the state-action which yields highest return each step. Numbers indicate steps.}
+\label{fig:Sarsa optimal}
+\end{center}
+
+% q learning optimal path
+\begin{center}
+\captionof*{figure}{Q learning Agent Optimal Policy}
+\begin{BVerbatim}[fontsize=\large]
+0   C   C   C   C   C   C   C   C   C  12 
+1   2   3   4   5   6   7   8   9  10  11 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   . 
+.   .   .   .   .   .   .   .   .   .   .
+\end{BVerbatim}
+\captionof{figure}{Optimal policy of Q-learning agent after \episodes training episodes. Optimal policy is defined as taking the state-action which yields highest return each step. Numbers indicate steps.}
+\label{fig:q learning optimal}
+\end{center}
+
+\pagebreak
 
 \textbf{\large Discussion}
 
+\newcommand{\egreedy}{$\epsilon$ greedy\xspace}
 
+The differences in performance between the two algorithms can be seen clearly in the mean sum of rewards per episode, and the optimal paths learned. My hypothesis for rewards was that the Q learning algorithm would have a lower (higher negative) mean sum of rewards per episode than Sarsa. This is because the Q learning algorithm assumes the greedy action is taken each time, which would result in an optimal policy that follows the cliff as close as possible. This would be the path with the shortest distance from start to finish. However, this would also result in lower rewards since the agent would expect to fall off the cliff more often due to the \egreedy policy. This can be seen in figures 4 and 5. In figure 4, the right hand graph shows the mean sum of rewards per episode for Sarsa converge to about -20 over 500 episodes. Figure 5 shows that for Q learning, rewards converge to about -50 over 500 episodes. 
 
-
-
+Differences between the two learning algorithms can also be seen in the optimal path learned in the cliffwalk gridworld. As stated, Q learning is an off-policy aglorithm that assumes the next state-action taken is the one which returns the highest estimated return. However, since our policy is \egreedy, the is always an $\epsilon$ chace of exploration that may take the agent off the cliff. Therefore, since Sarsa uses boostrapped returns from actions followed by the policy, it learns a safer route around the cliffs, while Q learning `ignores' this possibility. The results can be seen in figures 6 and 7. The Sarsa agent learns a path that stays two rows away from the cliffs, accounting for the possibility of exploring in the direction of the cliffs, while the Q learning algorithm stays just one row away giving the shortest distance from start to finish.
 
 
 

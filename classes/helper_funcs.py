@@ -1,5 +1,6 @@
 from classes.Agent import Agent
 from classes.AgentFuncApprox import AgentFuncApprox
+from classes.AgentDecayEp import AgentDecayEp
 from classes.Episode import Episode
 from classes.CellAction import CellAction
 from classes.globals import *
@@ -8,7 +9,6 @@ import numpy as np
 from numpy.typing import NDArray
 import matplotlib.pyplot as plt
 from collections.abc import Callable
-from matplotlib.ticker import MaxNLocator
 
 def generateEpisodeMC(agent:Agent, discountRate:float, learningRate:float) -> Episode:
     """
@@ -32,11 +32,16 @@ def generateEpisodeMC(agent:Agent, discountRate:float, learningRate:float) -> Ep
 
         if agent.isFinished():
             episode.updateMC()
-            return episode
+            break
 
         if agent.currentCell.type == CellType.CLIFF:
             agent.restartPosition()
 
+    if isinstance(agent, AgentDecayEp):
+        agent.decayEpsilon()
+
+    return episode
+            
 def generateEpisodeSarsa(agent:Agent, discountRate:float, learningRate:float) -> Episode:
     """
     - if we are at finish, end; actions in that state do not get updated
@@ -60,7 +65,7 @@ def generateEpisodeSarsa(agent:Agent, discountRate:float, learningRate:float) ->
         # end episode
         if agent.currentCell.type == CellType.FINISH:
             action.updateTD(reward=thisReward, theReturn=0, learningRate=learningRate, discountRate=discountRate)
-            return episode
+            break
 
         # if at a boundary or cliff, restart car
         if agent.currentCell.type == CellType.CLIFF:
@@ -77,6 +82,12 @@ def generateEpisodeSarsa(agent:Agent, discountRate:float, learningRate:float) ->
 
         # update action for next loop
         action = nextAction
+
+    
+    if isinstance(agent, AgentDecayEp):
+        agent.decayEpsilon()
+
+    return episode
 
 def generateEpisodeQLearning(agent:Agent, discountRate:float, learningRate:float) -> Episode:
     """
@@ -122,8 +133,8 @@ def trainSingleAgent(func:Callable[..., Episode], loops:int, params: dict[str, o
     - first array is the number of steps per episode, dimension= 1 X loops
     - second array is sum of rewards per episode
     """
-    steps: np.ndarray = np.empty((loops))
-    rewards: np.ndarray = np.empty((loops))
+    steps: np.ndarray = np.empty(loops)
+    rewards: np.ndarray = np.empty(loops)
 
     for i in range(loops):
  
@@ -153,15 +164,17 @@ def trainSemiGradSarsa(episodes:int, params:dict[str, object]) -> tuple[np.ndarr
     return stepsPerEpisode, rewardsPerEpisode
 
 
-def trainAverageMultipleRuns(func:Callable[..., Episode], loops:int, sims:int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
+def trainAverageMultipleRuns(func:Callable[..., Episode], episodes:int, sims:int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
  
-     steps: np.ndarray = np.empty((sims, loops))
-     rewards: np.ndarray = np.empty((sims, loops))
+     steps: np.ndarray = np.empty((sims, episodes))
+     rewards: np.ndarray = np.empty((sims, episodes))
      agent:Agent = params["agent"] #type:ignore
  
      for sim in range(sims):
  
         agent.resetQTable()
+        if isinstance(agent, AgentDecayEp):
+            agent.resetEpsilon()
 
         assert all(
             action.estimatedReturn == 0.0
@@ -170,7 +183,7 @@ def trainAverageMultipleRuns(func:Callable[..., Episode], loops:int, sims:int, p
         ), f"Q-table not fully reset at sim {sim}"
         
 
-        thisSteps, thisRewards = trainSingleAgent(func, loops, params)
+        thisSteps, thisRewards = trainSingleAgent(func, episodes, params)
         steps[sim] = thisSteps
         rewards[sim] = thisRewards
  
@@ -230,22 +243,25 @@ def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, lear
         action = nextAction
 
 
+def graphSeries(data: NDArray[np.float64], filename: str, graphTitle: str, yLabel: str, xLim: tuple[int, int]):
+    # 1-based episode numbers as the index
+    dataSeries = pd.Series(data, index=range(1, len(data) + 1))
 
-def graphSeries(data: NDArray[np.float64], filename:str, graphTitle:str, yLabel:str):
-    dataSeries = pd.Series(data)
+    # slice to the visible episodes (label-based, inclusive on both ends)
+    subset = dataSeries.loc[xLim[0]:xLim[1]]
 
-    plt.plot(dataSeries.index, dataSeries.values)
-    plt.xlabel("Episode")
-    plt.ylabel(yLabel)
-    # plt.yscale("log")
-    plt.title(graphTitle)
+    plt.plot(subset.index, subset.values) #type:ignore
+    plt.xlabel("Episode")#type:ignore
+    plt.ylabel(yLabel)#type:ignore
+    plt.title(graphTitle)#type:ignore
     plt.ticklabel_format(style="plain", axis="x")
 
-    #plt.gca().xaxis.set_major_locator(MaxNLocator(nbins=10))
-    #plt.gca().yaxis.set_major_locator(MaxNLocator(nbins=10))
+    # breathing room around the data
+    plt.margins(x=0.02, y=0.05)
 
-    plt.savefig(f"./figs/{filename}.pdf", bbox_inches="tight")
-    plt.show()
+    plt.savefig(f"./figs/{filename}.pdf", bbox_inches="tight")#type:ignore
+    plt.show()#type:ignore
+
 
 def updateWeights(weights:np.ndarray, learningRate:float, discountRate:float, reward:int, bootstrappedReturn:float, actionValue:float, gradient:np.ndarray) -> None:
     """
