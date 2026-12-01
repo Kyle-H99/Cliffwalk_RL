@@ -151,8 +151,8 @@ def trainSemiGradSarsa(episodes:int, params:dict[str, object]) -> tuple[np.ndarr
 
     for i in range(episodes):
 
-        if i > 0:
-            assert np.any(params["weights"] != 0)
+        # if i > 0:
+        #     assert np.any(params["weights"] != 0)
 
         rewards:list[float] = generateEpisodeSemiGradSarsa(**params) #type:ignore
 
@@ -201,6 +201,7 @@ def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, lear
     episode:list[float] = []
     agent.restartPosition()
     action:tuple[int,int] = agent.determineAction(weights)    
+    counter:int = 0
 
     while True:
 
@@ -241,6 +242,12 @@ def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, lear
 
         # update action for next loop
         action = nextAction
+
+        if counter >= 1000:
+            print("Episode returned early, 1000 steps")
+            return episode
+
+        counter += 1
 
 
 def graphSeries(data: NDArray[np.float64], filename: str, graphTitle: str, yLabel: str, xLim: tuple[int, int]):

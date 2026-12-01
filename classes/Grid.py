@@ -2,6 +2,7 @@ from .Cell import *
 from .CellFactory import CellFactory
 from .CellAction import *
 import numpy as np
+import pandas as pd
 
 class Grid_NxN:
 
@@ -49,7 +50,7 @@ class Grid_NxN:
         for _, row in enumerate(self.theGrid):
             for _, cell in enumerate(row):
 
-                print(f"{cell.pathLabel:>3}", end=" ")
+                print(f"{cell.pathLabel:>4}", end=" ")
 
             print()
 
@@ -157,13 +158,13 @@ class Grid_NxN:
 
         bias:float = 1.0
         distsCliffs:list[float] = ([self.getCliffDistanceWeighted(cell, coord, visionDistance) for coord in Grid_NxN.DIRECTIONS])
-        distsFinish:np.ndarray = np.array(self.getDistancesToFinish(cell))
+        distsFinish:np.ndarray = np.array(self.getDistancesToFinish(cell)) / np.array([self.rows-1, self.cols-1])
 
-        # try dividing the distances to finish by 10 to make same size as dist to cliffs
-        distsFinish = distsFinish / 10
+        # try dividing the distances to finish to make same size as dist to cliffs
+        #distsFinish = distsFinish / 1
 
         result:np.ndarray = np.array(
-            [bias, *distsCliffs, *distsFinish, cell.type == CellType.CLIFF]
+            [bias, *distsCliffs, *distsFinish, cell.type == CellType.CLIFF, (cell.type == CellType.FINISH)]
         )
         return result
 
@@ -187,3 +188,43 @@ class Grid_NxN:
         estimatedReturn:float = np.dot(weights, features)
 
         return estimatedReturn
+
+    def showStateValues(self, weights:np.ndarray, visionDistance:int) -> None:
+
+        for cell in self.theGrid.flatten():
+
+            features:np.ndarray = self.getFeatureVector(cell, visionDistance)
+            val:float = int(np.dot(features, weights))
+            cell.pathLabel = str(val)
+
+        self.showStates()
+
+        for cell in self.theGrid.flatten():
+            cell.resetPathLabel()
+
+    def showStateValueCorrMatrix(self,  weights:np.ndarray, visionDistance:int) -> None:
+
+        matrix:np.ndarray = np.array([self.getFeatureVector(cell, visionDistance) for cell in self.theGrid.flatten()])
+
+        # corr matrix expects features in the rows
+        correlationMatrix = np.corrcoef(matrix.T)
+
+        feature_names = [
+            "Bias",
+            "Cliff Up",
+            "Cliff Down",
+            "Cliff Left",
+            "Cliff Right",
+            "Finish Row",
+            "Finish Column",
+            "Cliff Indicator",
+            "Finish Indicator"
+        ]
+
+        correlation_df = pd.DataFrame(
+            correlationMatrix,
+            index=feature_names,
+            columns=feature_names
+        )
+
+        print(correlation_df.round(2))

@@ -13,10 +13,12 @@ This exercise examines the results of an agent following a Sarsa learning algori
 
 The below graphics depict the Sarsa and Q-learning algorithms implemented:
 
+% sarsa algo
 \begin{center}
     \includegraphics[width=0.7\linewidth]{"../figs/sarsa.png"}
 \end{center}
 
+% q learning algo
 \begin{center}
     \includegraphics[width=0.7\linewidth]{"../figs/Q-learning.png"}
 \end{center}
@@ -154,6 +156,98 @@ Below are the results of training two agents, one trained with Sarsa and the oth
 The differences in performance between the two algorithms can be seen clearly in the mean sum of rewards per episode, and the optimal paths learned. My hypothesis for rewards was that the Q learning algorithm would have a lower (higher negative) mean sum of rewards per episode than Sarsa. This is because the Q learning algorithm assumes the greedy action is taken each time, which would result in an optimal policy that follows the cliff as close as possible. This would be the path with the shortest distance from start to finish. However, this would also result in lower rewards since the agent would expect to fall off the cliff more often due to the \egreedy policy. This can be seen in figures 4 and 5. In figure 4, the right hand graph shows the mean sum of rewards per episode for Sarsa converge to about -20 over 500 episodes. Figure 5 shows that for Q learning, rewards converge to about -50 over 500 episodes. 
 
 Differences between the two learning algorithms can also be seen in the optimal path learned in the cliffwalk gridworld. As stated, Q learning is an off-policy aglorithm that assumes the next state-action taken is the one which returns the highest estimated return. However, since our policy is \egreedy, the is always an $\epsilon$ chace of exploration that may take the agent off the cliff. Therefore, since Sarsa uses boostrapped returns from actions followed by the policy, it learns a safer route around the cliffs, while Q learning `ignores' this possibility. The results can be seen in figures 6 and 7. The Sarsa agent learns a path that stays two rows away from the cliffs, accounting for the possibility of exploring in the direction of the cliffs, while the Q learning algorithm stays just one row away giving the shortest distance from start to finish.
+
+
+
+\qn{3}
+
+In this section, I chose to implement a semi-gradient Sarsa algorithm to investigate how an agent learns to maneuver a gridworld using function approximation. The main research question I aimed to investigate is: can an agent be trained using semi-gradient Sarsa in one environment, and use those same weights to navigate an optimal policy in a different environment? My training environment will be a (10 x 12) cliffwalk gridworld with 15 scattered cliffs which act like "holes" in the environment. Identical rewards and agent movements are used in this environment as the previous two sections. The testing environment will have identical dimensions and cliff count, but the cliffs will be in a new arrangement such that an optimal policy would take a different path than the one in the training environment. 
+
+Semi-gradient Sarsa is an on-policy control algorithm that uses function approximation to learn action-values. The algorithm learns a weight vector which takes the dot product of the gradient of a feature vector to produce an estimated return. This return is compared with the return observed by the agent (reward plus bootstrapped value of next state-action), and is adjusted in the direction which reduces this difference. With well designed features and reward system, an agent can learn to navigate a gridworld with vasly less memory requirements than tabular methods, and also be able to generalize to new environments without further training. Below is a description of the algoritm used:
+
+% semi-grad sarsa algo
+\begin{center}
+    \includegraphics[width=0.7\linewidth]{"../figs/SemiGradSarsa.png"}
+\end{center}
+
+
+Below are diagrams of the training environment and testing environment:
+
+% training env
+\begin{center}
+\captionof*{figure}{Training Environment}
+\begin{BVerbatim}[fontsize=\large]
+.    .    .    .    C    .    .    .    .    .    .    F 
+.    .    C    .    .    C    .    .    C    .    .    . 
+.    .    .    .    .    .    .    .    .    .    .    . 
+.    C    .    .    .    .    .    C    .    .    .    . 
+.    .    .    .    .    .    .    .    .    .    .    . 
+.    .    .    .    .    .    .    .    .    C    .    . 
+.    .    .    C    .    .    .    .    .    .    .    . 
+.    .    .    .    .    .    .    .    C    .    C    . 
+.    .    .    .    .    .    C    .    .    .    .    . 
+S    .    .    .    C    .    .    .    .    .    .    .
+\end{BVerbatim}
+\captionof{figure}{}
+\label{fig:Training Environment}
+\end{center}
+
+% testing env
+
+\begin{center}
+\captionof*{figure}{Testing Environment}
+\begin{BVerbatim}[fontsize=\large]
+.    .    .    .    .    C    .    C    .    .    .    F 
+.    .    .    .    .    .    .    .    .    .    .    . 
+.    .    C    .    .    .    .    .    .    .    .    . 
+C    .    .    .    .    .    .    .    .    C    .    . 
+.    .    .    .    .    .    .    .    .    .    .    . 
+.    .    .    .    .    .    .    .    C    .    .    . 
+.    .    .    .    .    C    C    .    .    .    .    . 
+.    .    .    .    .    .    .    C    .    .    .    . 
+.    .    .    .    C    .    .    .    .    .    C    . 
+S    .    .    .    .    C    C    C    C    .    .    .
+\end{BVerbatim}
+\captionof{figure}{}
+\label{fig:Testing Environment}
+\end{center}
+
+\pagebreak
+
+\textbf{Agent Description}
+
+I chose a weight vector of size 9 which my agent will use to learn an optimal policy. The weights consist of a bias term, four weights which act as the agent's `vision' of cliffs in the four cardinal directions, two weights to account for the remaining rows and columns to finish, and two weights which are indicators for a cliff and the finish. Below is a visual of the weight vector:
+
+\[
+\mathbf{w} =
+\begin{bmatrix}
+w_{\text{Bias}}\\
+w_{\text{Cliff Up}}\\
+w_{\text{Cliff Down}}\\
+w_{\text{Cliff Left}}\\
+w_{\text{Cliff Right}}\\
+w_{\text{Remaining Rows}}\\
+w_{\text{Remaining Columns}}\\
+w_{\text{Cliff Indicator}}\\
+w_{\text{Finish Indicator}}
+\end{bmatrix}
+\]
+
+Weights 2-5 act as the agent's view of surrounding cliffs. The value of these features are defined below:
+
+\[
+featureValue =
+\begin{cases}
+\frac{1}{distance}, & \text{if } 0 < distance \leq visionDistance\\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+Where \textit{visionDistance} is defined as the maximum distance in which the agent can see and. is defined before training begins. The next two features are the remaining rows and columns, represented as 
+
+
+
+
 
 
 

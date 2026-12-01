@@ -293,6 +293,14 @@ INPUT ../figs/Q_rewards_subset_q1.pdf
 INPUT ../figs/Q_rewards_subset_q1.pdf
 INPUT ../figs/Q_rewards_subset_q1.pdf
 INPUT ../figs/Q_rewards_subset_q1.pdf
+INPUT ../figs/SemiGradSarsa.png
+INPUT ../figs/SemiGradSarsa.png
+INPUT ../figs/SemiGradSarsa.png
+INPUT ../figs/SemiGradSarsa.png
+INPUT ../figs/SemiGradSarsa.png
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx8.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmti12.tfm
 INPUT /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf
 INPUT /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf
 INPUT /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf
@@ -325,8 +333,12 @@ INPUT /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf
 INPUT /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf
 INPUT run.aux
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
+INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb

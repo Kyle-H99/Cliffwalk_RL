@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  29 NOV 2026 11:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  30 NOV 2026 22:20
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -515,39 +515,39 @@ Package caption Info: End \AtBeginDocument code.
 <../figs/sarsa.png, id=4, 991.705pt x 452.18938pt>
 File: ../figs/sarsa.png Graphic file (type png)
 <use ../figs/sarsa.png>
-Package pdftex.def Info: ../figs/sarsa.png  used on input line 17.
+Package pdftex.def Info: ../figs/sarsa.png  used on input line 18.
 (pdftex.def)             Requested size: 389.53423pt x 177.61581pt.
 <../figs/Q-learning.png, id=6, 981.6675pt x 423.08063pt>
 File: ../figs/Q-learning.png Graphic file (type png)
 <use ../figs/Q-learning.png>
-Package pdftex.def Info: ../figs/Q-learning.png  used on input line 21.
+Package pdftex.def Info: ../figs/Q-learning.png  used on input line 23.
 (pdftex.def)             Requested size: 389.53423pt x 167.88pt.
 
 
 [1
 
 {/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <../figs/sarsa.png> <../figs/Q-learning.png>]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 27.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 29.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 27.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 29.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for U+lasy on input line 27.
+LaTeX Font Info:    Trying to load font information for U+lasy on input line 29.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/base/ulasy.fd
 File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 )
 <../figs/sarsa_steps_q1.pdf, id=16, 415.49365pt x 327.20317pt>
 File: ../figs/sarsa_steps_q1.pdf Graphic file (type pdf)
 <use ../figs/sarsa_steps_q1.pdf>
-Package pdftex.def Info: ../figs/sarsa_steps_q1.pdf  used on input line 63.
+Package pdftex.def Info: ../figs/sarsa_steps_q1.pdf  used on input line 65.
 (pdftex.def)             Requested size: 415.49263pt x 327.20236pt.
 <../figs/Q_steps_q1.pdf, id=17, 415.49365pt x 327.20317pt>
 File: ../figs/Q_steps_q1.pdf Graphic file (type pdf)
 <use ../figs/Q_steps_q1.pdf>
-Package pdftex.def Info: ../figs/Q_steps_q1.pdf  used on input line 69.
+Package pdftex.def Info: ../figs/Q_steps_q1.pdf  used on input line 71.
 (pdftex.def)             Requested size: 415.49263pt x 327.20236pt.
 
 
@@ -555,102 +555,112 @@ Package pdftex.def Info: ../figs/Q_steps_q1.pdf  used on input line 69.
 <../figs/sarsa_rewards_all_q1.pdf, id=50, 430.28328pt x 327.20317pt>
 File: ../figs/sarsa_rewards_all_q1.pdf Graphic file (type pdf)
 <use ../figs/sarsa_rewards_all_q1.pdf>
-Package pdftex.def Info: ../figs/sarsa_rewards_all_q1.pdf  used on input line 78.
+Package pdftex.def Info: ../figs/sarsa_rewards_all_q1.pdf  used on input line 80.
 (pdftex.def)             Requested size: 222.58856pt x 169.26291pt.
 <../figs/sarsa_rewards_subset_q1.pdf, id=51, 417.51685pt x 327.20317pt>
 File: ../figs/sarsa_rewards_subset_q1.pdf Graphic file (type pdf)
 <use ../figs/sarsa_rewards_subset_q1.pdf>
-Package pdftex.def Info: ../figs/sarsa_rewards_subset_q1.pdf  used on input line 86.
+Package pdftex.def Info: ../figs/sarsa_rewards_subset_q1.pdf  used on input line 88.
 (pdftex.def)             Requested size: 222.58856pt x 174.43536pt.
 <../figs/Q_rewards_all_q1.pdf, id=52, 430.28328pt x 327.20317pt>
 File: ../figs/Q_rewards_all_q1.pdf Graphic file (type pdf)
 <use ../figs/Q_rewards_all_q1.pdf>
-Package pdftex.def Info: ../figs/Q_rewards_all_q1.pdf  used on input line 99.
+Package pdftex.def Info: ../figs/Q_rewards_all_q1.pdf  used on input line 101.
 (pdftex.def)             Requested size: 222.58856pt x 169.26291pt.
 <../figs/Q_rewards_subset_q1.pdf, id=53, 423.90005pt x 327.20317pt>
 File: ../figs/Q_rewards_subset_q1.pdf Graphic file (type pdf)
 <use ../figs/Q_rewards_subset_q1.pdf>
-Package pdftex.def Info: ../figs/Q_rewards_subset_q1.pdf  used on input line 107.
+Package pdftex.def Info: ../figs/Q_rewards_subset_q1.pdf  used on input line 109.
 (pdftex.def)             Requested size: 222.58856pt x 171.81418pt.
 
 
 [3 <../figs/Q_steps_q1.pdf> <../figs/sarsa_rewards_all_q1.pdf> <../figs/sarsa_rewards_subset_q1.pdf>]
 
 [4 <../figs/Q_rewards_all_q1.pdf> <../figs/Q_rewards_subset_q1.pdf>]
+<../figs/SemiGradSarsa.png, id=237, 816.55063pt x 443.6575pt>
+File: ../figs/SemiGradSarsa.png Graphic file (type png)
+<use ../figs/SemiGradSarsa.png>
+Package pdftex.def Info: ../figs/SemiGradSarsa.png  used on input line 170.
+(pdftex.def)             Requested size: 389.53423pt x 211.64662pt.
+
 
 [5]
-</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf, id=240, 411.73009pt x 327.20317pt>
+
+[6 <../figs/SemiGradSarsa.png>]
+
+[7]
+</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf, id=254, 411.73009pt x 327.20317pt>
 File: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf Graphic file (type pdf)
 <use /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf>
-Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf  used on input line 168.
+Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf  used on input line 262.
 (pdftex.def)             Requested size: 411.72908pt x 327.20236pt.
-</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf, id=241, 411.73009pt x 327.20317pt>
+</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf, id=255, 411.73009pt x 327.20317pt>
 File: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf Graphic file (type pdf)
 <use /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf>
-Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf  used on input line 173.
+Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf  used on input line 267.
 (pdftex.def)             Requested size: 411.72908pt x 327.20236pt.
 
 
-[6 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf>]
+[8 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf>]
 
-[7 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf>]
+[9 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf>]
 
-[8]
-</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf, id=324, 411.73009pt x 327.20317pt>
+[10]
+</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf, id=337, 411.73009pt x 327.20317pt>
 File: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf Graphic file (type pdf)
 <use /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf>
-Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf  used on input line 231.
+Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf  used on input line 325.
 (pdftex.def)             Requested size: 411.72908pt x 327.20236pt.
-</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf, id=325, 411.73009pt x 327.20317pt>
+</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf, id=338, 411.73009pt x 327.20317pt>
 File: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf Graphic file (type pdf)
 <use /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf>
-Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf  used on input line 236.
+Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf  used on input line 330.
 (pdftex.def)             Requested size: 411.72908pt x 327.20236pt.
 
 
-[9 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf>]
+[11 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf>]
 
-[10 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf>]
+[12 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf>]
 
-[11]
-</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf, id=406, 411.73009pt x 327.20317pt>
+[13]
+</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf, id=420, 411.73009pt x 327.20317pt>
 File: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf Graphic file (type pdf)
 <use /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf>
-Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf  used on input line 319.
+Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf  used on input line 413.
 (pdftex.def)             Requested size: 411.72908pt x 327.20236pt.
 
 
-[12]
-</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf, id=411, 416.56314pt x 327.20317pt>
+[14]
+</Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf, id=424, 416.56314pt x 327.20317pt>
 File: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf Graphic file (type pdf)
 <use /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf>
-Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf  used on input line 324.
+Package pdftex.def Info: /Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf  used on input line 418.
 (pdftex.def)             Requested size: 416.56212pt x 327.20236pt.
 
 
-[13 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf> </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf>])
+[15 </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf> </Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf>])
 
-[14]
+[16]
 
-[15] (./run.aux)
+[17] (./run.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 18144 strings out of 473190
- 351406 string characters out of 5715801
- 726206 words of memory out of 5000000
- 41097 multiletter control sequences out of 15000+600000
- 566898 words of font info for 72 fonts, out of 8000000 for 9000
+ 18166 strings out of 473190
+ 351952 string characters out of 5715801
+ 726250 words of memory out of 5000000
+ 41116 multiletter control sequences out of 15000+600000
+ 567866 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,6n,91p,1314b,315s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
-Output written on run.pdf (15 pages, 560817 bytes).
+ 84i,10n,91p,1314b,315s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
+Output written on run.pdf (17 pages, 731163 bytes).
 PDF statistics:
- 522 PDF objects out of 1000 (max. 8388607)
- 117 compressed objects within 2 object streams
+ 550 PDF objects out of 1000 (max. 8388607)
+ 133 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 83 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 88 words of extra memory for PDF output out of 10000 (max. 10000000)
 
