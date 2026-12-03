@@ -59,6 +59,9 @@ class Agent:
     # enumerates each cell visited
     # prints
     def followBestPolicy(self, show:bool = False) -> list[Cell]:
+        """
+        - ends early if pollicy is 500+ steps
+        """
 
         self.restartPosition()
         cells: list[Cell] = []
@@ -73,11 +76,13 @@ class Agent:
             - otherwise get next action and move
             """
 
+            if pathCount >= 1000:
+                break
+
             cells.append(self.currentCell)
             self.currentCell.pathLabel = str(pathCount)
 
             if self.currentCell.type == CellType.FINISH:
-                print(f"finish cell, {self.currentCell}")
                 break
 
             action: CellAction = self.getBestAction()

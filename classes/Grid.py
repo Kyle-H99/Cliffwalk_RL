@@ -189,20 +189,21 @@ class Grid_NxN:
 
         return estimatedReturn
 
-    def showStateValues(self, weights:np.ndarray, visionDistance:int) -> None:
+    def getStateValues(self, weights:np.ndarray, visionDistance:int) -> np.ndarray:
 
-        for cell in self.theGrid.flatten():
+        floats:np.ndarray = np.empty((self.rows, self.cols))
 
-            features:np.ndarray = self.getFeatureVector(cell, visionDistance)
-            val:float = int(np.dot(features, weights))
-            cell.pathLabel = str(val)
+        for row in range(self.rows):
+            for col in range(self.cols):
 
-        self.showStates()
+                theCell:Cell = self.theGrid[row][col]
+                features:np.ndarray = self.getFeatureVector(theCell, visionDistance)
+                val:float = int(np.dot(features, weights))
+                floats[row][col] = val
 
-        for cell in self.theGrid.flatten():
-            cell.resetPathLabel()
+        return floats
 
-    def showStateValueCorrMatrix(self,  weights:np.ndarray, visionDistance:int) -> None:
+    def getCorrMatrix(self,  weights:np.ndarray, visionDistance:int) -> pd.DataFrame:
 
         matrix:np.ndarray = np.array([self.getFeatureVector(cell, visionDistance) for cell in self.theGrid.flatten()])
 
@@ -227,4 +228,4 @@ class Grid_NxN:
             columns=feature_names
         )
 
-        print(correlation_df.round(2))
+        return correlation_df

@@ -9,6 +9,10 @@ import numpy as np
 from numpy.typing import NDArray
 import matplotlib.pyplot as plt
 from collections.abc import Callable
+import seaborn as sns
+import pandas as pd
+from copy import deepcopy
+from joblib import Parallel, delayed
 
 def generateEpisodeMC(agent:Agent, discountRate:float, learningRate:float) -> Episode:
     """
@@ -128,21 +132,29 @@ def generateEpisodeQLearning(agent:Agent, discountRate:float, learningRate:float
         # update current action
         action.updateTD(reward=thisReward, theReturn=bootstrappedReturn, discountRate=discountRate, learningRate=learningRate)
 
-def trainSingleAgent(func:Callable[..., Episode], loops:int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
+def trainSingleAgent(func:Callable[..., Episode], episodes:int, optimalPolicyInterval: int, callableParams: dict[str, object]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     - first array is the number of steps per episode, dimension= 1 X loops
     - second array is sum of rewards per episode
+    - third array is the length of the optimal policy learned every interval
     """
-    steps: np.ndarray = np.empty(loops)
-    rewards: np.ndarray = np.empty(loops)
+    steps: np.ndarray = np.empty(episodes)
+    rewards: np.ndarray = np.empty(episodes)
+    optimalPolicyLengths: np.ndarray = np.empty(episodes // optimalPolicyInterval)
 
-    for i in range(loops):
+    for i in range(episodes):
  
-        episode: Episode = func(**params)
+        episode: Episode = func(**callableParams)
         steps[i] = len(episode)
         rewards[i] = episode.getSumOfRewards()
+        agent:Agent = callableParams["agent"] #type:ignore
 
-    return steps, rewards
+        # do optimal policy and save length
+        if (i + 1) % optimalPolicyInterval == 0:
+            cells:list[Cell] = agent.followBestPolicy(show=False)
+            optimalPolicyLengths[i // optimalPolicyInterval] = len(cells)
+
+    return steps, rewards, optimalPolicyLengths
 
 def trainSemiGradSarsa(episodes:int, params:dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
 
@@ -164,33 +176,37 @@ def trainSemiGradSarsa(episodes:int, params:dict[str, object]) -> tuple[np.ndarr
     return stepsPerEpisode, rewardsPerEpisode
 
 
-def trainAverageMultipleRuns(func:Callable[..., Episode], episodes:int, sims:int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray]:
- 
-     steps: np.ndarray = np.empty((sims, episodes))
-     rewards: np.ndarray = np.empty((sims, episodes))
-     agent:Agent = params["agent"] #type:ignore
- 
-     for sim in range(sims):
- 
-        agent.resetQTable()
-        if isinstance(agent, AgentDecayEp):
-            agent.resetEpsilon()
+def trainMultipleSims(func:Callable[..., Episode], episodes:int, sims:int, optimalPolicyInterval: int, callableParams: dict[str, object]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+    - returns 3 2d arrays. each row is a sim, each col is an episode
+    - first array is a (Sims x Episodes) array of steps in each episode
+    - second is a (Sims x Episodes) array of total rewards in each episode in each sim
+    
+    """
+    steps: np.ndarray = np.empty((sims, episodes))
+    rewards: np.ndarray = np.empty((sims, episodes))
+    optPolicyLengths: np.ndarray = np.empty((sims, (episodes // optimalPolicyInterval)))
+    agent:Agent = callableParams["agent"] #type:ignore
 
-        assert all(
-            action.estimatedReturn == 0.0
-            for actions in agent.qTable.values()
-            for action in actions.values()
-        ), f"Q-table not fully reset at sim {sim}"
-        
+    for sim in range(sims):
 
-        thisSteps, thisRewards = trainSingleAgent(func, episodes, params)
-        steps[sim] = thisSteps
-        rewards[sim] = thisRewards
- 
-     steps = steps.mean(axis=0)
-     rewards = rewards.mean(axis=0)
- 
-     return steps, rewards
+       agent.resetQTable()
+
+       if isinstance(agent, AgentDecayEp):
+           agent.resetEpsilon()
+
+       assert all(
+           action.estimatedReturn == 0.0
+           for actions in agent.qTable.values()
+           for action in actions.values()
+       ), f"Q-table not fully reset at sim {sim}"
+       
+       thisSteps, thisRewards, thisOpPolicyLen = trainSingleAgent(func, episodes, optimalPolicyInterval, callableParams)
+       steps[sim] = thisSteps
+       rewards[sim] = thisRewards
+       optPolicyLengths[sim] = thisOpPolicyLen
+
+    return steps, rewards, optPolicyLengths
 
 def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, learningRate:float, weights:np.ndarray) -> list[float]:
     """
@@ -249,26 +265,51 @@ def generateEpisodeSemiGradSarsa(agent:AgentFuncApprox, discountRate:float, lear
 
         counter += 1
 
+def graphSeries(data: NDArray[np.float64], filename: str, graphTitle: str, yLabel: str, xLim: tuple[int, int]) -> None:
+    runs: NDArray[np.float64] = np.atleast_2d(data)
+    sims: int = runs.shape[0]
+    mean: NDArray[np.float64] = runs.mean(axis=0)
 
-def graphSeries(data: NDArray[np.float64], filename: str, graphTitle: str, yLabel: str, xLim: tuple[int, int]):
-    # 1-based episode numbers as the index
-    dataSeries = pd.Series(data, index=range(1, len(data) + 1))
+    index: range = range(1, len(mean) + 1)
+    subset: pd.Series = pd.Series(mean, index=index).loc[xLim[0]:xLim[1]]  #type:ignore
 
-    # slice to the visible episodes (label-based, inclusive on both ends)
-    subset = dataSeries.loc[xLim[0]:xLim[1]]
+    # log axis only if all values are positive and span more than 2 orders of magnitude
+    logY: bool = bool(subset.values.min() > 0 and subset.values.max() / subset.values.min() > 100)  #type:ignore
 
-    plt.plot(subset.index, subset.values) #type:ignore
-    plt.xlabel("Episode")#type:ignore
-    plt.ylabel(yLabel)#type:ignore
-    plt.title(graphTitle)#type:ignore
-    plt.ticklabel_format(style="plain", axis="x")
+    fig, ax = plt.subplots(figsize=(6, 4))  #type:ignore
 
-    # breathing room around the data
-    plt.margins(x=0.02, y=0.05)
+    if sims > 1:
+        se: NDArray[np.float64] = runs.std(axis=0, ddof=1) / np.sqrt(sims)
+        seSubset: pd.Series = pd.Series(se, index=index).loc[xLim[0]:xLim[1]]  #type:ignore
+        lower: NDArray[np.float64] = subset.values - seSubset.values  #type:ignore
+        upper: NDArray[np.float64] = subset.values + seSubset.values  #type:ignore
 
-    plt.savefig(f"./figs/{filename}.pdf", bbox_inches="tight")#type:ignore
-    plt.show()#type:ignore
+        # a log axis can't show values at or below zero
+        if logY:
+            lower = np.maximum(lower, 1e-1)
 
+        # the shaded area between the two edges
+        ax.fill_between(subset.index, lower, upper, color="#f4a261", alpha=0.4, linewidth=0, label=f"± 1 SE ({sims} sims)", zorder=1)  #type:ignore
+
+        # the two border lines (top and bottom edge of the band)
+        ax.plot(subset.index, lower, color="#c1440e", linewidth=2.0, alpha=0.2, zorder=2)  #type:ignore
+        ax.plot(subset.index, upper, color="#c1440e", linewidth=2.0, alpha=0.2, zorder=2)  #type:ignore
+
+    # the mean line, drawn on top
+    ax.plot(subset.index, subset.values, color="#1d3557", linewidth=1.0, label="Mean", zorder=3)  #type:ignore
+
+    ax.set_xlabel("Episode")  #type:ignore
+    ax.set_ylabel(yLabel)  #type:ignore
+    ax.set_title(graphTitle)  #type:ignore
+    ax.ticklabel_format(style="plain", axis="x")
+    ax.margins(x=0.02, y=0.05)
+    ax.grid(alpha=0.3)
+    if logY:
+        ax.set_yscale("log")
+    ax.legend(frameon=False)  #type:ignore
+
+    fig.savefig(f"./figs/{filename}.pdf", bbox_inches="tight")  #type:ignore
+    plt.show()  #type:ignore
 
 def updateWeights(weights:np.ndarray, learningRate:float, discountRate:float, reward:int, bootstrappedReturn:float, actionValue:float, gradient:np.ndarray) -> None:
     """
@@ -276,3 +317,66 @@ def updateWeights(weights:np.ndarray, learningRate:float, discountRate:float, re
     """
 
     weights[:] = weights + learningRate * (reward + discountRate * bootstrappedReturn - actionValue) * gradient
+
+def makeCorrMatrix(matrix:pd.DataFrame):
+
+    mask = np.triu(np.ones_like(matrix, dtype=bool))
+
+    fig, ax = plt.subplots(figsize=(6, 5))
+    sns.heatmap(
+        matrix,
+        mask=mask,
+        cmap="coolwarm",
+        vmin=-1, vmax=1, center=0,
+        annot=True, fmt=".2f", annot_kws={"size": 9},
+        square=True,
+        linewidths=0.5, linecolor="white",
+        cbar_kws={"shrink": 0.8, "label": "Pearson correlation"},
+        ax=ax,
+    )
+    plt.xticks(rotation=45, ha="right")
+    plt.tight_layout()
+    fig.savefig("./figs/corr_matrix.pdf", bbox_inches="tight")
+    plt.show()
+
+def makeStateValueMatrix(matrix:np.ndarray, fileName:str, title:str):
+
+    # values: 2D NumPy array of state values (rows x cols)
+    fig, ax = plt.subplots(figsize=(7, 6))
+    sns.heatmap(matrix, annot=True, fmt=".0f", cmap="viridis", cbar_kws={"label": "Estimated value"}, ax=ax)
+    ax.set_title(title)
+    fig.savefig(f"./figs/{fileName}.pdf", bbox_inches="tight")
+    plt.show()
+
+
+
+
+# parallel training for MC
+
+def _oneSim(func: Callable[..., Episode], episodes: int, optPolInt: int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+
+    agent: Agent = deepcopy(params["agent"])  # type:ignore
+    agent.resetQTable()
+
+    if isinstance(agent, AgentDecayEp):
+        agent.resetEpsilon()
+
+    params["agent"] = agent
+
+    return trainSingleAgent(func, episodes, optPolInt, params)
+
+
+def trainMultipleParallel(func: Callable[..., Episode], episodes: int, sims: int, optPolInt: int, params: dict[str, object]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+    - returns 2 2d arrays, each (sims x episodes)
+    - first is steps per episode, second is total reward per episode
+    """
+    results = Parallel(n_jobs=-1, verbose=10)(
+        delayed(_oneSim)(func, episodes, optPolInt, params) for _ in range(sims)
+    )
+
+    steps: np.ndarray = np.array([r[0] for r in results])      # type:ignore
+    rewards: np.ndarray = np.array([r[1] for r in results])    # type:ignore
+    opPolLength: np.ndarray = np.array([r[2] for r in results])    # type:ignore
+
+    return steps, rewards, opPolLength

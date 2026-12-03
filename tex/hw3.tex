@@ -35,7 +35,7 @@ The gridworld for this problem is represented in the following 2D grid:
 % cliffwalk diagram
 \begin{center}
 \captionof*{figure}{Cliffwalk Gridworld Diagram}
-\begin{BVerbatim}[fontsize=\large]
+\begin{BVerbatim}[fontsize=\small]
 S   C   C   C   C   C   C   C   C   C   F 
 .   .   .   .   .   .   .   .   .   .   . 
 .   .   .   .   .   .   .   .   .   .   . 
@@ -54,22 +54,53 @@ The agent may move up, down, left, or right one cell unless those movements lead
 
 Below are the results of training two agents, one trained with Sarsa and the other with Q learning. 
 
-\newcommand{\episodes}{\ensuremath{500}\xspace}
-\newcommand{\simulations}{\ensuremath{5}\xspace}
+\newcommand{\episodes}{\ensuremath{5,000}\xspace}
+\newcommand{\simulations}{\ensuremath{20}\xspace}
 \newcommand{\alphaParam}{\ensuremath{0.1}\xspace}
 \newcommand{\epsilonParam}{\ensuremath{0.1}\xspace}
-\newcommand{\subsetRange}{\ensuremath{[100:500]}\xspace}
+\newcommand{\subsetRange}{\ensuremath{[4000:5000]}\xspace}
 
-% steps per ep sarsa
+
+% steps Sarsa
 \begin{center}
-    \includegraphics{"../figs/sarsa_steps_q1.pdf"}
-    \captionof{figure}{Results of \episodes episodes of training. Results are averaged over \simulations independent simlations of \episodes episodes each. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/sarsa_steps_all_q1.pdf"}
+
+        \raggedright
+        \footnotesize Average steps per episode over \episodes episodes. Averaged over \simulations independent simlations. $\alpha = \alphaParam$, $\epsilon = \epsilonParam$.
+    \end{minipage}
+    \hspace{0.5em}%
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/sarsa_steps_subset_q1.pdf"}
+
+        \raggedright
+        \footnotesize Average steps per episode over episodes \subsetRange inclusive. Averaged over \simulations independent simlations. $\alpha = \alphaParam$, $\epsilon = \epsilonParam$.
+    \end{minipage}
+
+    \captionof{figure}{Mean steps per episode with sarsa algorithm. Left hand graph shows average performance with standard errors over all episodes. Right hand graph shows results for episodes \subsetRange.}
 \end{center}
 
-% steps per ep Q
+% steps Q
 \begin{center}
-    \includegraphics{"../figs/Q_steps_q1.pdf"}
-    \captionof{figure}{Results of \episodes episodes of training. Results are averaged over \simulations independent simlations of \episodes episodes each. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Q_steps_all_q1.pdf"}
+
+        \raggedright
+        \footnotesize Average steps per episode over \episodes episodes. Averaged over \simulations independent simlations. $\alpha = \alphaParam$, $\epsilon = \epsilonParam$.
+    \end{minipage}
+    \hspace{0.5em}%
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Q_steps_subset_q1.pdf"}
+
+        \raggedright
+        \footnotesize Average steps per episode over episodes \subsetRange inclusive. Averaged over \simulations independent simlations. $\alpha = \alphaParam$, $\epsilon = \epsilonParam$.
+    \end{minipage}
+
+    \captionof{figure}{Mean steps per episode with Q-learning algorithm. Left hand graph shows average performance with standard errors over all episodes. Right hand graph shows results for episodes \subsetRange.}
 \end{center}
 
 
@@ -120,22 +151,22 @@ Below are the results of training two agents, one trained with Sarsa and the oth
 % sarsa optimal path
 \begin{center}
 \captionof*{figure}{Sarsa Agent Optimal Policy}
-\begin{BVerbatim}[fontsize=\large]
-0   C   C   C   C   C   C   C   C   C  14 
-1   .   .   .   .   .   .   .   .   .  13 
-2   3   4   5   6   7   8   9  10  11  12 
-.   .   .   .   .   .   .   .   .   .   . 
-.   .   .   .   .   .   .   .   .   .   . 
-.   .   .   .   .   .   .   .   .   .   .
+\begin{BVerbatim}[fontsize=\small]
+0    C    C    C    C    C    C    C    C    C   16 
+1    .    .    .    .    .    .    .    .    .   15 
+2    .    .    .    .    .   10   11   12   13   14 
+3    4    5    6    7    8    9    .    .    .    . 
+.    .    .    .    .    .    .    .    .    .    . 
+.    .    .    .    .    .    .    .    .    .    .
 \end{BVerbatim}
-\captionof{figure}{Optimal policy of Sarsa agent after \episodes training episodes. Optimal policy is defined as taking the state-action which yields highest return each step. Numbers indicate steps.}
+\captionof{figure}{Optimal policy of Sarsa agent after \episodes training episodes. Optimal policy is defined as taking the state-action which yields highest return each step. Numbers indicate the step in which the agent entered that cell.}
 \label{fig:Sarsa optimal}
 \end{center}
 
 % q learning optimal path
 \begin{center}
 \captionof*{figure}{Q learning Agent Optimal Policy}
-\begin{BVerbatim}[fontsize=\large]
+\begin{BVerbatim}[fontsize=\small]
 0   C   C   C   C   C   C   C   C   C  12 
 1   2   3   4   5   6   7   8   9  10  11 
 .   .   .   .   .   .   .   .   .   .   . 
@@ -143,7 +174,7 @@ Below are the results of training two agents, one trained with Sarsa and the oth
 .   .   .   .   .   .   .   .   .   .   . 
 .   .   .   .   .   .   .   .   .   .   .
 \end{BVerbatim}
-\captionof{figure}{Optimal policy of Q-learning agent after \episodes training episodes. Optimal policy is defined as taking the state-action which yields highest return each step. Numbers indicate steps.}
+\captionof{figure}{Optimal policy of Q-learning agent after \episodes training episodes. Optimal policy is defined as taking the state-action which yields highest return each step. Numbers indicate the step in which the agent entered that cell.}
 \label{fig:q learning optimal}
 \end{center}
 
@@ -153,17 +184,17 @@ Below are the results of training two agents, one trained with Sarsa and the oth
 
 \newcommand{\egreedy}{$\epsilon$ greedy\xspace}
 
-The differences in performance between the two algorithms can be seen clearly in the mean sum of rewards per episode, and the optimal paths learned. My hypothesis for rewards was that the Q learning algorithm would have a lower (higher negative) mean sum of rewards per episode than Sarsa. This is because the Q learning algorithm assumes the greedy action is taken each time, which would result in an optimal policy that follows the cliff as close as possible. This would be the path with the shortest distance from start to finish. However, this would also result in lower rewards since the agent would expect to fall off the cliff more often due to the \egreedy policy. This can be seen in figures 4 and 5. In figure 4, the right hand graph shows the mean sum of rewards per episode for Sarsa converge to about -20 over 500 episodes. Figure 5 shows that for Q learning, rewards converge to about -50 over 500 episodes. 
+The differences in performance between the two algorithms can be seen clearly in the mean sum of rewards per episode, and the optimal paths learned. My hypothesis for rewards was that the Q learning algorithm would have a lower (higher negative) mean sum of rewards per episode than Sarsa. This is because the Q learning algorithm assumes the greedy action is taken each time, which would result in an optimal policy that follows the cliff as close as possible. This would be the path with the shortest distance from start to finish. However, this would also result in lower rewards since the agent would expect to fall off the cliff more often due to the \egreedy policy. This can be seen in figures 4 and 5. In figure 4, the right hand graph shows the mean sum of rewards per episode for Sarsa converge to about -20 over 5,000 episodes. Figure 5 shows that for Q learning, rewards converge to about -50 over 5,000 episodes. 
 
-Differences between the two learning algorithms can also be seen in the optimal path learned in the cliffwalk gridworld. As stated, Q learning is an off-policy aglorithm that assumes the next state-action taken is the one which returns the highest estimated return. However, since our policy is \egreedy, the is always an $\epsilon$ chace of exploration that may take the agent off the cliff. Therefore, since Sarsa uses boostrapped returns from actions followed by the policy, it learns a safer route around the cliffs, while Q learning `ignores' this possibility. The results can be seen in figures 6 and 7. The Sarsa agent learns a path that stays two rows away from the cliffs, accounting for the possibility of exploring in the direction of the cliffs, while the Q learning algorithm stays just one row away giving the shortest distance from start to finish.
+Differences between the two learning algorithms can also be seen in the optimal path learned in the cliffwalk gridworld. As stated, Q learning is an off-policy aglorithm that assumes the next state-action taken is the one which returns the highest estimated return. However, since our policy is \egreedy, the is always an $\epsilon$ chace of exploration that may take the agent off the cliff. Therefore, since Sarsa uses boostrapped returns from actions followed by the policy, it learns a further route from the cliffs, and therefore safer, while Q learning `ignores' the possibility the agent may explore and fall off the cliff in any action. The results can be seen in figures 6 and 7. The Sarsa agent learns a path that stays three rows away from the cliffs for the majority of the path, accounting for the possibility of exploring in the direction of the cliffs. Meanwhile, the Q learning algorithm stays just one row away, giving the shortest distance from start to finish.
 
 
 
 \qn{3}
 
-In this section, I chose to implement a semi-gradient Sarsa algorithm to investigate how an agent learns to maneuver a gridworld using function approximation. The main research question I aimed to investigate is: can an agent be trained using semi-gradient Sarsa in one environment, and use those same weights to navigate an optimal policy in a different environment? My training environment will be a (10 x 12) cliffwalk gridworld with 15 scattered cliffs which act like "holes" in the environment. Identical rewards and agent movements are used in this environment as the previous two sections. The testing environment will have identical dimensions and cliff count, but the cliffs will be in a new arrangement such that an optimal policy would take a different path than the one in the training environment. 
+In this section, I chose to implement a semi-gradient Sarsa algorithm to investigate how an agent learns to maneuver a gridworld using function approximation. The main research question I aimed to investigate is: can an agent be trained using semi-gradient Sarsa in one environment, and use those same weights to navigate an optimal policy in a different environment? My training environment will be a (10 x 12) cliffwalk gridworld with 15 scattered cliffs which act like "holes" in the environment. Identical rewards and agent movements are used in this environment as the previous two sections. The testing environment will have identical dimensions and cliff count, but the cliffs will be in a new arrangement and the start and finishing cells will be changed. Thus, the hope is that an optimal policy would take a different path than the one in the training environment. 
 
-Semi-gradient Sarsa is an on-policy control algorithm that uses function approximation to learn action-values. The algorithm learns a weight vector which takes the dot product of the gradient of a feature vector to produce an estimated return. This return is compared with the return observed by the agent (reward plus bootstrapped value of next state-action), and is adjusted in the direction which reduces this difference. With well designed features and reward system, an agent can learn to navigate a gridworld with vasly less memory requirements than tabular methods, and also be able to generalize to new environments without further training. Below is a description of the algoritm used:
+Semi-gradient Sarsa is an on-policy control algorithm that uses function approximation to learn action-values. The algorithm learns a weight vector which takes the dot product of the gradient of a feature vector to produce an estimated return. This return is compared with the return observed by the agent (reward plus bootstrapped value of next state-action), and is adjusted in the direction which reduces this difference. With a well designed feature vector and reward system, an agent can learn to navigate a grid world with vasly less memory requirements than tabular methods, and also be able to generalize to new environments without further training. Below is a description of the algoritm used in my experiment:
 
 % semi-grad sarsa algo
 \begin{center}
@@ -176,7 +207,7 @@ Below are diagrams of the training environment and testing environment:
 % training env
 \begin{center}
 \captionof*{figure}{Training Environment}
-\begin{BVerbatim}[fontsize=\large]
+\begin{BVerbatim}[fontsize=\small]
 .    .    .    .    C    .    .    .    .    .    .    F 
 .    .    C    .    .    C    .    .    C    .    .    . 
 .    .    .    .    .    .    .    .    .    .    .    . 
@@ -193,20 +224,19 @@ S    .    .    .    C    .    .    .    .    .    .    .
 \end{center}
 
 % testing env
-
 \begin{center}
 \captionof*{figure}{Testing Environment}
-\begin{BVerbatim}[fontsize=\large]
-.    .    .    .    .    C    .    C    .    .    .    F 
-.    .    .    .    .    .    .    .    .    .    .    . 
-.    .    C    .    .    .    .    .    .    .    .    . 
-C    .    .    .    .    .    .    .    .    C    .    . 
-.    .    .    .    .    .    .    .    .    .    .    . 
+\begin{BVerbatim}[fontsize=\small]
+S    .    .    C    .    C    .    C    .    .    .    . 
+.    .    .    .    .    .    .    .    .    .    C    . 
+.    .    .    .    .    .    C    .    .    .    .    . 
+C    .    .    C    .    .    .    .    .    C    .    . 
 .    .    .    .    .    .    .    .    C    .    .    . 
-.    .    .    .    .    C    C    .    .    .    .    . 
-.    .    .    .    .    .    .    C    .    .    .    . 
+.    .    .    .    .    .    .    .    .    .    .    . 
+.    .    .    .    .    .    C    .    .    .    .    . 
+.    C    .    .    .    .    .    .    .    .    .    . 
 .    .    .    .    C    .    .    .    .    .    C    . 
-S    .    .    .    .    C    C    C    C    .    .    .
+.    .    .    .    .    .    C    .    C    .    .    F
 \end{BVerbatim}
 \captionof{figure}{}
 \label{fig:Testing Environment}
@@ -214,7 +244,7 @@ S    .    .    .    .    C    C    C    C    .    .    .
 
 \pagebreak
 
-\textbf{Agent Description}
+\textbf{Learned Function Description}
 
 I chose a weight vector of size 9 which my agent will use to learn an optimal policy. The weights consist of a bias term, four weights which act as the agent's `vision' of cliffs in the four cardinal directions, two weights to account for the remaining rows and columns to finish, and two weights which are indicators for a cliff and the finish. Below is a visual of the weight vector:
 
@@ -226,27 +256,46 @@ w_{\text{Cliff Up}}\\
 w_{\text{Cliff Down}}\\
 w_{\text{Cliff Left}}\\
 w_{\text{Cliff Right}}\\
-w_{\text{Remaining Rows}}\\
-w_{\text{Remaining Columns}}\\
+w_{\text{Proportion Remaining Rows}}\\
+w_{\text{Proportion Remaining Columns}}\\
 w_{\text{Cliff Indicator}}\\
 w_{\text{Finish Indicator}}
 \end{bmatrix}
 \]
 
-Weights 2-5 act as the agent's view of surrounding cliffs. The value of these features are defined below:
+Weights 2-5 act as the agent's view of surrounding cliffs. The value of one of these features is defined below:
 
 \[
-featureValue =
+cliff_{\text{[up, down, left, right]}} =
 \begin{cases}
 \frac{1}{distance}, & \text{if } 0 < distance \leq visionDistance\\
 0, & \text{otherwise}
 \end{cases}
 \]
 
-Where \textit{visionDistance} is defined as the maximum distance in which the agent can see and. is defined before training begins. The next two features are the remaining rows and columns, represented as 
+Where \textit{visionDistance} is defined as the maximum distance in which the agent can see and is defined before training begins. \textit{Distance} is the number of cells in one direction to the neareset cliff. The ratio $\frac{1}{distance}$ is used to assign greater weight to closer cliffs, and less weight to cliffs further away. The next two features are the remaining rows and columns, represented as percentages of remaining cells over total cells in that dimension:
 
+$$proportionRemainingRows = \frac{remainingRows}{totalRows}$$
 
+$$proportionRemainingColumns = \frac{remainingColumns}{totalColumns}$$
 
+The remaining weights are defined as follows:
+
+\[
+cliffIndicator =
+\begin{cases}
+1, & \text{if current cell is a cliff}\\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+\[
+finishIndicator =
+\begin{cases}
+1, & \text{if current cell is the finish}\\
+0, & \text{otherwise}
+\end{cases}
+\]
 
 
 
@@ -254,209 +303,121 @@ Where \textit{visionDistance} is defined as the maximum distance in which the ag
 
 \pagebreak
 
-\textbf{Results}
+\textbf{\large Results}
 
-For my Part 1 experiments, I experimented with training two agents, A1 and A2: A1 used $\epsilon = 0.05, \alpha = 0.05$ and A2 used $\epsilon = 0.5, \alpha = 0.5$. The goal of this was to see how quickly the different agents learned an optimal policy with limited training episodes. My hypothesis is that A1 will learn a better policy than A2 in the alloted time of 1,000 episodes due the ability to learn incremental improvements rather than noisy improvements, and remain more greedy after learning a decent policy.
+\newcommand{\trainingRuns}{\ensuremath{5,000}\xspace}
+\renewcommand{\alphaParam}{\ensuremath{0.001}\xspace}
 
+Below is the optimal policy learned by the agent in the training grid. The agent was trained with 5,000 episodes:
+
+% optimal path from training
 \begin{center}
-    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Best.pdf"}
-    \captionof{figure}{Results of 1,000 episodes of training.}
-\end{center}
-
-\begin{center}
-    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt1_Worst.pdf"}
-    \captionof{figure}{Results of 1,000 episodes of training.}
-\end{center}
-
-\vspace{3em}
-
-Below are the results from each agent following their best policy after 1,000 episodes:
-
-\begin{center}
-\captionof*{figure}{}
-\begin{BVerbatim}[fontsize=\large]
-#   #   #   #   #   #   #   #   #   # 
-#   0   1   2   .   .   .   .   .   # 
-#   S   .   3   .   #   #   .   .   # 
-#   .   .   .   .   #   #   .   .   # 
-#   #   #   4   .   #   #   .   .   # 
-#   #   #   5   .   #   #   .   .   # 
-#   #   #   .   6   #   #   .   .   # 
-#   .   .   .   .   .   7   .   F   # 
-#   .   .   .   .   .   .   .   8   # 
-#   #   #   #   #   #   #   #   #   #
+\captionof*{figure}{Optimal Path on Training Grid}
+\begin{BVerbatim}[fontsize=\small]
+.    .    .    .    C    .    .    .    .    .   19   20 
+.    .    C    .    .    C    .    .    C    .   18    . 
+.    .    .    .    .    .    .    .    .    .   17    . 
+.    C    .    .    .    .    .    C   14   15   16    . 
+.    .    .    .    .   10   11   12   13    .    .    . 
+.    .    .    .    .    9    .    .    .    C    .    . 
+.    .    .    C    7    8    .    .    .    .    .    . 
+2    3    4    5    6    .    .    .    C    .    C    . 
+1    .    .    .    .    .    C    .    .    .    .    . 
+0    .    .    .    C    .    .    .    .    .    .    .
 \end{BVerbatim}
-\captionof{figure}{Best policy for agent A1 with $\epsilon = 0.05$ agent and $\epsilon = 0.05$ agent. Numbered cells indicate the step number. Agent trained on 1,000 episodes. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells.}
+\captionof{figure}{Agent trained with Semi-Gradient Sarsa, \trainingRuns episodes. Numbers indicates the step in which the agent arrived at that cell.}
+\label{fig:Training optmal path}
 \end{center}
 
+Below are the learned weights:
+
+% learned weights
 \begin{center}
-\captionof*{figure}{}
-\begin{BVerbatim}[fontsize=\large]
-#   #   #   #   #   #   #   #   #   # 
-#   0   1   2   .   .   .   .   .   # 
-#   S   .   .   3   #   #   .   .   # 
-#   .   .   .   .   #   #   .   .   # 
-#   #   #   .   4   #   #   .   .   # 
-#   #   #   .   5   #   #   .   .   # 
-#   #   #   .   6   #   #   .   .   # 
-#   .   .   .   7   8   9   .   F   # 
-#   .   .   .   .   .   .   .  10   # 
-#   #   #   #   #   #   #   #   #   #
-\end{BVerbatim}
-\captionof{figure}{Best policy for agent A2 with $\epsilon = 0.5$ agent and $\epsilon = 0.5$ agent. Numbered cells indicate the step number. Agent trained on 1,000 episodes. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells.}
+    \begin{tabular}{@{}llr@{}}
+        \toprule
+        Index & Feature & Weight \\
+        \midrule
+        $w_0$ & Bias                          & $-4.31$ \\
+        $w_1$ & Cliff ray, $+x$ ($1/d$)       & $-0.14$   \\
+        $w_2$ & Cliff ray, $-x$ ($1/d$)       & $-0.71$   \\
+        $w_3$ & Cliff ray, $+y$ ($1/d$)       & $-3.49$   \\
+        $w_4$ & Cliff ray, $-y$ ($1/d$)       & $0.64$   \\
+        $w_5$ & Rows remaining (ratio)     & $-18.41$  \\
+        $w_6$ & Columns remaining (ratio)  & $-20.13$  \\
+        $w_7$ & Cliff indicator               & $-62.43$ \\
+        $w_8$ & Finish indicator              & $5.77$ \\
+        \bottomrule
+    \end{tabular}
+    \captionof{table}{Learned weights of the linear semi-gradient SARSA agent after \trainingRuns episodes. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
 \end{center}
 
-\textbf{Discussion}
+Below is a correlation matrix of the learned features:
 
-As anticipated, the Agent with lower learning rate (A1) and epsilon had a better optimal policy after 1,000 training runs compared to the agent with a much higher learning rate and epsilon (A2). Upon examination of the graphs, A1 had much longer episodes than agent A2 in the first few hundred episodes, but was able to learn an optimal policy quicker over the 1,000 episodes. The agent with the lower learning rate and epsilon likely reached this optimality faster because it was more consistent in how it learned and behaved. With an epsilon of 0.05, it explored only 5\% of the time, meaning it spent most of its time exploiting the knowledge it had already acquired. Once it discovered a reasonably effective route, it was much more likely to continue following that route rather than experimenting with other routes. In contrast, the agent with an epsilon of 0.5 continued exploring randomly half the time, even after discovering potentially effective routes. Its higher learning rate also made its experiences more muddled and harder to guage an accurate estimate of the rewards. I found this very interesting in that even though A1 takes much longer episodes in the beginning, it pays off in the long run.
+% corr matrix
+\begin{center}
+    \includegraphics[width=0.8\linewidth]{"../figs/corr_matrix.pdf"}
+    \captionof{figure}{Correlation matrix of features after \trainingRuns episodes. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
+\end{center}
 
+Below is a heatmap of the estimated state values:
+
+% state vals
+\begin{center}
+    \includegraphics[width=0.8\linewidth]{"../figs/state_vals_training.pdf"}
+    \captionof{figure}{Estimated state values after \trainingRuns episodes. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
+\end{center}
 
 \pagebreak
 
-\qn{2}
+\textbf{\large Testing Results}
 
-In experiment 2, I examined the learning behavior of an agent that must learn the gridworld while also avoiding the trained agent following its optimal policy from the previous experiment. The new agent now has knowledge of the relative position of the other car in the form of a 5-cell radius arount itself. This information is given to the agent in the form of a tuple at the start of each step. For example, if the agent is in cell (5,5) and the other car is in cell (3,3), the relative position would be (-2, -2). The Q table for this new agent is modified such that they keys are now a tuple of the agent's current velocity, current cell, and position of the other agent. In addition, a reward of -50 is given for colliding with the other car. When this happens, both cars reset and the episode continues.
+After training was completed, I applied the agent and its learned weights to the testing board, without any further training. The testing board consists of an optimal path that traverses the board from the top left to bottom right, as opposed to the training board which went from bottom left to top right. In addition, the cliff arrangement in the testing board is different than the training board. In theory, these differences should not affect the agent's ability to traverse the testing board, since the weights should be able to generalize to the new arrangement. Below are the results of applying the weights to the testing board:
 
-My hypothesis for this experiemet is that the agent learning to navigate the gridworld with the other car will take longer steps per episode, and find a sub optimal path due to its learned avoidance of the other car. To test this, I trained a control car which starts in the same cell, with no other car in the environment. Then, I add the A1 agent from part 1 into the grid, and train the new agent with A1 following its policy.
-
-The results for this new agent training under these conditions can be observed below:
-
+% state vals
 \begin{center}
-    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_compare.pdf"}
-    \captionof{figure}{Results of a single car trained from scratch. Training was 1,000 episodes.}
+    \includegraphics[width=0.8\linewidth]{"../figs/state_vals_testing.pdf"}
+    \captionof{figure}{Estimated state values after \trainingRuns episodes. $\alpha = \alphaParam$, $\epsilon = \epsilonParam.$}
 \end{center}
-
-\begin{center}
-    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt2_learned.pdf"}
-    \captionof{figure}{Results of training from multi-car environment. The agent had knowledge of the other car's relative position, with at most 5 cells in every direction. Training was 1,000 episodes}
-\end{center}
-
-\begin{center}
-\captionof*{figure}{Best policy for Control Agent trained from scratch}
-\begin{BVerbatim}[fontsize=\large]
-#   #   #   #   #   #   #   #   #   # 
-#   S   .   .   .   .   .   .   .   # 
-#   0   1   2   .   #   #   .   .   # 
-#   .   .   3   .   #   #   .   .   # 
-#   #   #   4   .   #   #   .   .   # 
-#   #   #   .   5   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   .   .   .   .   .   6   .   F   # 
-#   .   .   .   .   .   .   .   7   # 
-#   #   #   #   #   #   #   #   #   #
-\end{BVerbatim}
-\captionof{figure}{Agent's parameters were $\epsilon = 0.05$ and $\alpha = 0.05$. Training was 1,000 episodes long. Numbered cells indicate the step number. Agent trained on 1,000 episodes. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells.}
-\end{center}
-
-\begin{center}
-\captionof*{figure}{Best policy for Multi-Agent Experiment}
-\begin{BVerbatim}[fontsize=\large]
-#   #   #   #   #   #   #   #   #   # 
-#   S   .   .   .   .   .   .   .   # 
-#   0   .   .   .   #   #   .   .   # 
-#   .   1   .   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   #   #   .   2   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   .   .   .   .   3   .   .   F   # 
-#   .   .   .   .   .   .   4   5   # 
-#   #   #   #   #   #   #   #   #   #
-\end{BVerbatim}
-\captionof{figure}{Agent's parameters were $\epsilon = 0.05$ $\alpha = 0.05$. Training was 1,000 episodes long. Numbered cells indicate the step number. Agent trained on 1,000 episodes ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, and ``F'' are finishing cells.}
-\end{center}
-
-\textbf{Discussion}
-
-
-These results show that with the new environment, and only 1,000 training runs, the agent learning with MC was not able to find a path to the finish, much less an optimal path. This can be seen as the grid shows a crash into one of the boundaries below the start. I believe the added complexity of the new environment led to a more difficult learning task for this agent. However, the agent learning with Sarsa was able to find a path towards the finish in 1,000 training runs, although it did not explore enough to use the teleporter. This goes to show that in a complex environment and limited training time, TD methods such as Sarsa can outperform other methods like MC because TD methods can learn while the agent traverses during an episode, rather than waiting for it to end.
-
-I believe one of the biggest reasons for this difference is how the two algorithms update their Q-values. With Monte Carlo, the agent must complete an entire episode before it can calculate the return and update its estimates. This means that even if the agent makes a particularly good or bad decision early in an episode, it cannot incorporate that experience into its Q-values until the episode finishes. In contrast, Sarsa updates its Q-values after every step using the reward received and the estimated value of the next state-action pair. This allows it to incorporate new information much more frequently, potentially making it more efficient when learning in an unfamiliar environment.
-
 
 \pagebreak
 
-\qn{3}
-
-For the third experiement, a new gridworld was created which expanded upon the original racetrack, and introduced a new learning algorithm, one-step Sarsa. The new gridworld introduces mud patches, where the agent's velocity is reduced by 1 in either direction, and a teleporter, which would allow the agent to teleport to a cell much further away upon entry. My hypothesis is that the agent will learn to avoid the mud patches, and to take the boosts, ultimately leading it to the teleporter and finish as fast as possible. In addition, I expect the agent learning with Sarsa to learn much more quickly than the agent using Monte Carlo. 
-
-Below is the algorithm used for one-step Sarsa:
-
-
-% \includegraphics[width=0.7\linewidth]{"../figs/sarsa_algo.png"}
-
-
-Below is a depiction of the new gridword, where "M" cells are mud patches, "R" cells boost in the horizontal direction, and "T" is a teleporting cell. No additional rewards or punishments are given for entering these cells, only the car's velocity is changed.
-
+% optimal path from Testing
 \begin{center}
-\captionof*{figure}{}
-\begin{BVerbatim}[fontsize=\large]
-#   #   #   #   #   #   #   #   #   # 
-#   S   R   .   R   .   .   .   T   # 
-#   .   M   M   .   #   #   .   .   # 
-#   .   M   M   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   .   .   .   .   .   .   .   F   # 
-#   .   .   .   .   .   .   .   F   # 
-#   #   #   #   #   #   #   #   #   #
+\captionof*{figure}{Optimal Path on Testing Grid}
+\begin{BVerbatim}[fontsize=\small]
+0    .    .    C    .    C    .    C    .    .    .    . 
+1    .    .    .    .    .    .    .    .    .    C    . 
+2    3    4    5    6    .    C    .    .    .    .    . 
+C    .    .    C    7    .    .    .    .    C    .    . 
+.    .    .    .    8    .    .    .    C    .    .    . 
+.    .    .    .    9   10   11   12    .    .    .    . 
+.    .    .    .    .    .    C   13    .    .    .    . 
+.    C    .    .    .    .    .   14   15   16   17   18 
+.    .    .    .    C    .    .    .    .    .    C   19 
+.    .    .    .    .    .    C    .    C    .    .   20
 \end{BVerbatim}
-\captionof{figure}{New gridworld. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, ``F'' are finishing cells, ``M'' cells are Mud cells where velocity is reduced by 1 in either direction. ``R'' Cells increase velocity in the right direction upon entry. The ``T'' cell teleports the agent immediately to the finish upon entry.}
+\captionof{figure}{Agent trained with Semi-Gradient Sarsa, \trainingRuns episodes. Numbers indicates the step in which the agent arrived at that cell.}
+\label{fig:Testing optmal path}
 \end{center}
 
-This gridworld was designed such that the best policy would result in the agent accelerating to the right while taking the right boosters, leading to the teleporter and ultimately finishing in the least amount of moves. Originally, I trained both agents with $10^7$ episodes, but this resulted in enough time for both agents to learn the optimal policy of reaching the teleporter. While this was anticipated, I didn't gain any information as to which algorithm is outperforming the other. For example, I was interested to see if the Sarsa algorithm learned an optimal policy quicker than the MC method. Therefore, I decided to revert back to 1,000 episodes for training. My hypothesis is that the agent using Sarsa will make more progress in the 1,000 episodes over the MC agent due to the sarsa algorithm allowing for learning as the agent moves, and doesn't need to wait for an entire episode to finish like MC does. Below are the results of this experiment:
+\textbf{\large Discussion}
 
-\textbf{Results}
+When approaching the task of function approximation, my two primary goals were to enable the agent to navigate around cliffs and to make progress toward the finish in both the horizontal and vertical directions. Thus, the learned features would be independent of any specific layout, and could generalize to a different board.
 
+To accomplish the first goal, I decided to give the agent a form of "vision" in the up, down, left, and right directions. I call this parameter the \textit{vision distance}, an integer that defines the maximum number of cells the agent can observe in each direction. Rather than use pure distance to a cliff, I decided to scale the distance by $\frac{1}{distance}$. This allows cliffs closer to the agent to weight more than further cells. Otherwise, a cliff increasing in distance from 4 to 5 would carry the same weight as going from 1 to 2, but the cliff 2 cells away is much more of a threat. 
 
-\begin{center}
-    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_MC.pdf"}
-    \captionof{figure}{Results of a first-visit MC agent in the new gridworld. Agent was trained on 1,000 episodes.}
-\end{center}
+To accomplish the second goal, I chose to learn two additional features representing the remaining horizontal and vertical distances to the finish. These features are calculated as the ratio of the remaining cells in each dimension to the total number of cells in that dimension.
 
-\begin{center}
-    \includegraphics{"/Users/kylehiggins/Documents/tufts/RL/homework/hw2/figs/pt3_Sarsa.pdf"}
-    \captionof{figure}{Results of a one-step Sarsa agent in the new gridworld. Agent was trained on 1,000 episodes.}
-\end{center}
+It is important to note that this representation of progress toward the finish has limitations. Specifically, it assumes that the agent must make progress in either the horizontal or vertical direction on every step to reach an optimal path. A shortcoming of this method is if the agent must make a detour. For example, imagine a wall of cliffs that the agent must navigate around to reach the finish. In this situation, the agent may need to initially increase its distance from the finish before it can begin decreasing it. Because the feature representation only captures the remaining horizontal and vertical distances, it does not adequately represent the need to temporarily move away from the finish. Consequently, this feature set limits the agent's ability to learn optimal paths in environments that require such detours. I came to this conclusing when I originally had a detour in the training grid, but over the course of training, the weights never stabilized. It was only when I removed the detour and made the cliffs more sparse did I have a stabilization of weights.
 
+The remaining two weights are indicators: One for a cliff, and one for a finish cell. The indicator for a cliff was imoprtant because without separating out this feature, it would get absorbed in the bias term, and overpower all other weights, causing instable learning. Further, the agent's action value is defined as choosing the action which brings the agent to the neighboring state with the highest estimated return. In some situations, the cliff may seem like the best option, because the agent can't `see' cliffs directly below itself, only outward. So, sitting on top of a cliff can increase its distance from other cliffs and therefore look better. The indicator for the finish was important because by definition, that cell has no estimate of future returns. Therefore, it made sense to treat it differently than the other cells. This allowed the agent to learn a positive value for the finish, which further helped pull the agent toward the finish.
 
-\begin{center}
-\captionof*{figure}{MC agent best policy}
-\begin{BVerbatim}[fontsize=\large]
-#   #   #   #   #   #   #   #   #   # 
-#   0   1   .   R   .   .   .   T   # 
-#   .   2   M   .   #   #   .   .   # 
-#   .   M   M   .   #   #   .   .   # 
-#   #   C   .   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   .   .   .   .   .   .   .   F   # 
-#   .   .   .   .   .   .   .   F   # 
-#   #   #   #   #   #   #   #   #   #
-\end{BVerbatim}
-\captionof{figure}{The ``C'' indicates a crash. The MC agent was never able to reach the finish in 1,000 episodes. ``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, ``F'' are finishing cells, ``M'' cells are Mud cells where velocity is reduced by 1 in either direction. ``R'' Cells increase velocity in the right direction upon entry. The ``T'' cell teleports the agent immediately to the finish upon entry. Agent trained on 1,000 episodes.}
-\end{center}
+After training, I was interested in analyzing the correlations between features. I wanted to be sure my features were not highly correlated with eachother, which would complicate the learning process. If the features are highly correlated, the model has difficulty attributing the error to the correct weights, and can cause instable learning. However, figure 11 suggests this was not an issue. This makes sense, since the cliffs are randomly distributed. An agent's proximity to a cliff should be uncorrelated with the remaining distance to finish in this case. 
 
+Another metric I observed was the value landscape created from a heatmap of all state values on the training grid. If the agent was to learn an optimal path, then the state values should create a downward sloping plane from the start cell to the finish cell, and cliffs should have negative values close to 100. This can be observed in Figure 12 which shows the landscape goes from -42 to 1, from start to finish.
 
-\begin{center}
-\captionof*{figure}{Sarsa agent best policy}
-\begin{BVerbatim}[fontsize=\large]
-#   #   #   #   #   #   #   #   #   # 
-#   0   1   2   R   3   4   .   T   # 
-#   .   M   M   .   #   #   5   .   # 
-#   .   M   M   .   #   #   .   .   # 
-#   #   #   .   .   #   #   6   .   # 
-#   #   #   .   .   #   #   7   .   # 
-#   #   #   .   .   #   #   .   .   # 
-#   .   .   .   .   .   .   8   F   # 
-#   .   .   .   .   .   .   9   F   # 
-#   #   #   #   #   #   #   #   #   #
-\end{BVerbatim}
-\captionof{figure}{``\#'' cells are boundary cells, ``S'' cells are starting cells, ``.'' cells are track cells, ``F'' are finishing cells, ``M'' cells are Mud cells where velocity is reduced by 1 in either direction. ``R'' Cells increase velocity in the right direction upon entry. The ``T'' cell teleports the agent immediately to the finish upon entry. Agent trained on 1,000 episodes.}
-\end{center}
+Lastly, before testing, I wanted to ensure the learned weights made sense. ... The weight on the agent's vision of cliffs in the left direction was puzzling. Since the features are defined as $\frac{1}{distance}$, this implies that a marginal increase in this feature (getting closer) results in a higher reward. This is counterintuitive since moving closer would mean a greater chance of falling off a cliff. However, due to the arrangement of the board, and inspection of the correlation matrix, I believe it's picking up on the fact that having a cliff on the left is correlated with being closer to the finish. There are two instances of the greedy policy where the agent is one step away from a cliff on the left, and the largest value in the correlation matrix occurs at the intersection of these two features (0.20). Therefore, I believe the positive value on this weight may be an artifact of this particular environment.
 
-\textbf{Discussion}
+After I was satisfied with the training results, I was ready for testing. First, I first checked the value landscape for the testing grid, using the weights learned on the training grid. The results are shown in figure 13. Again, the landscape shows a downward slope in state values from start to finish, and low negative numbers close to -100 for cliffs, which is expected.
 
-In this experiment, I compared first-visit Monte Carlo control with one-step Sarsa in a more complex environment containing mud patches, boosters, and a teleporter. The mud patches reduced the car's velocity, the boosters increased its velocity, and the teleporter provided a shortcut to the finish. Essentially, Monte Carlo failed to reach the finish, while Sarsa learned a path toward the finish but did not discover the teleporter. This suggests that Sarsa made more progress within the limited training period, even though neither agent learned the optimal route.
-
-I believe the reason for this difference is how the two algorithms update their estimates. Monte Carlo waits until an entire episode is completed before calculating the return and updating the state-action values. Sarsa, on the other hand, updates its estimates after every step using the immediate reward and the estimated value of the next state-action pair. Because of these more frequent updates, Sarsa may be able to learn useful information more quickly, particularly in an environment where episodes can be long or end in a crash. Monte Carlo must wait for the full outcome of an episode before learning from it, which may slow its progress when training time is limited.
+Using the learned weights, the agent was able to find an optimal path from start to finish, as shown in figure 14. This supports my hypothesis that learning a set of weights on the training board would generalize to the testing board without further training. In the future, I would like to experiment with more complicated feature vectors to learn how to navigate detours, rather than requiring a path that makes constant progress towards the finish. 

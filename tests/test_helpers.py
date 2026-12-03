@@ -160,7 +160,7 @@ class TestSim(unittest.TestCase):
             "discountRate" : 1
         }
         
-        trainAverageMultipleRuns(generateEpisodeSarsa, episodes=1, sims=3, params=params)
+        trainMultipleSims(generateEpisodeSarsa, episodes=1, sims=3, callableParams=params)
 
         # should only be discounted once, the sim reset then had 1 episode
 
