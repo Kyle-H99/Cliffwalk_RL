@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  2 DEC 2026 20:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  3 DEC 2026 21:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -561,111 +561,232 @@ File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 <../figs/sarsa_steps_all_q1.pdf, id=16, 399.904pt x 282.68486pt>
 File: ../figs/sarsa_steps_all_q1.pdf Graphic file (type pdf)
 <use ../figs/sarsa_steps_all_q1.pdf>
-Package pdftex.def Info: ../figs/sarsa_steps_all_q1.pdf  used on input line 68.
+Package pdftex.def Info: ../figs/sarsa_steps_all_q1.pdf  used on input line 70.
 (pdftex.def)             Requested size: 222.58856pt x 157.34485pt.
 <../figs/sarsa_steps_subset_q1.pdf, id=17, 403.10347pt x 282.68486pt>
 File: ../figs/sarsa_steps_subset_q1.pdf Graphic file (type pdf)
 <use ../figs/sarsa_steps_subset_q1.pdf>
-Package pdftex.def Info: ../figs/sarsa_steps_subset_q1.pdf  used on input line 76.
+Package pdftex.def Info: ../figs/sarsa_steps_subset_q1.pdf  used on input line 78.
 (pdftex.def)             Requested size: 222.58856pt x 156.09828pt.
-<../figs/Q_steps_all_q1.pdf, id=18, 396.7124pt x 282.68486pt>
+<../figs/Q_steps_all_q1.pdf, id=18, 399.904pt x 282.68486pt>
 File: ../figs/Q_steps_all_q1.pdf Graphic file (type pdf)
 <use ../figs/Q_steps_all_q1.pdf>
-Package pdftex.def Info: ../figs/Q_steps_all_q1.pdf  used on input line 89.
-(pdftex.def)             Requested size: 222.58856pt x 158.60869pt.
-<../figs/Q_steps_subset_q1.pdf, id=19, 390.32918pt x 282.68486pt>
+Package pdftex.def Info: ../figs/Q_steps_all_q1.pdf  used on input line 91.
+(pdftex.def)             Requested size: 222.58856pt x 157.34485pt.
+<../figs/Q_steps_subset_q1.pdf, id=19, 393.52078pt x 282.68486pt>
 File: ../figs/Q_steps_subset_q1.pdf Graphic file (type pdf)
 <use ../figs/Q_steps_subset_q1.pdf>
-Package pdftex.def Info: ../figs/Q_steps_subset_q1.pdf  used on input line 97.
-(pdftex.def)             Requested size: 222.58856pt x 161.20105pt.
+Package pdftex.def Info: ../figs/Q_steps_subset_q1.pdf  used on input line 99.
+(pdftex.def)             Requested size: 222.58856pt x 159.89409pt.
 
 
 [2 <../figs/sarsa_steps_all_q1.pdf> <../figs/sarsa_steps_subset_q1.pdf>]
 <../figs/sarsa_rewards_all_q1.pdf, id=95, 414.69363pt x 282.68486pt>
 File: ../figs/sarsa_rewards_all_q1.pdf Graphic file (type pdf)
 <use ../figs/sarsa_rewards_all_q1.pdf>
-Package pdftex.def Info: ../figs/sarsa_rewards_all_q1.pdf  used on input line 111.
+Package pdftex.def Info: ../figs/sarsa_rewards_all_q1.pdf  used on input line 113.
 (pdftex.def)             Requested size: 222.58856pt x 151.7331pt.
-<../figs/sarsa_rewards_subset_q1.pdf, id=96, 403.53476pt x 282.68486pt>
+<../figs/sarsa_rewards_subset_q1.pdf, id=96, 401.9272pt x 282.68486pt>
 File: ../figs/sarsa_rewards_subset_q1.pdf Graphic file (type pdf)
 <use ../figs/sarsa_rewards_subset_q1.pdf>
-Package pdftex.def Info: ../figs/sarsa_rewards_subset_q1.pdf  used on input line 119.
-(pdftex.def)             Requested size: 222.58856pt x 155.92574pt.
-<../figs/Q_rewards_all_q1.pdf, id=97, 411.50203pt x 282.68486pt>
+Package pdftex.def Info: ../figs/sarsa_rewards_subset_q1.pdf  used on input line 121.
+(pdftex.def)             Requested size: 222.58856pt x 156.55118pt.
+<../figs/Q_rewards_all_q1.pdf, id=97, 414.69363pt x 282.68486pt>
 File: ../figs/Q_rewards_all_q1.pdf Graphic file (type pdf)
 <use ../figs/Q_rewards_all_q1.pdf>
-Package pdftex.def Info: ../figs/Q_rewards_all_q1.pdf  used on input line 132.
-(pdftex.def)             Requested size: 222.58856pt x 152.90634pt.
-<../figs/Q_rewards_subset_q1.pdf, id=98, 405.1188pt x 282.68486pt>
+Package pdftex.def Info: ../figs/Q_rewards_all_q1.pdf  used on input line 134.
+(pdftex.def)             Requested size: 222.58856pt x 151.7331pt.
+<../figs/Q_rewards_subset_q1.pdf, id=98, 408.31041pt x 282.68486pt>
 File: ../figs/Q_rewards_subset_q1.pdf Graphic file (type pdf)
 <use ../figs/Q_rewards_subset_q1.pdf>
-Package pdftex.def Info: ../figs/Q_rewards_subset_q1.pdf  used on input line 140.
-(pdftex.def)             Requested size: 222.58856pt x 155.31755pt.
+Package pdftex.def Info: ../figs/Q_rewards_subset_q1.pdf  used on input line 142.
+(pdftex.def)             Requested size: 222.58856pt x 154.10547pt.
 
 
 [3 <../figs/Q_steps_all_q1.pdf> <../figs/Q_steps_subset_q1.pdf> <../figs/sarsa_rewards_all_q1.pdf> <../figs/sarsa_rewards_subset_q1.pdf> <../figs/Q_rewards_all_q1.pdf> <../figs/Q_rewards_subset_q1.pdf>]
 
 [4]
-<../figs/SemiGradSarsa.png, id=333, 816.55063pt x 443.6575pt>
+
+[5]
+<../figs/MC-first-visit.png, id=336, 979.66pt x 626.34pt>
+File: ../figs/MC-first-visit.png Graphic file (type png)
+<use ../figs/MC-first-visit.png>
+Package pdftex.def Info: ../figs/MC-first-visit.png  used on input line 223.
+(pdftex.def)             Requested size: 389.53423pt x 249.04063pt.
+
+
+[6 <../figs/MC-first-visit.png>]
+<../figs/MC_decay_steps_q2.pdf, id=343, 392.43861pt x 282.68486pt>
+File: ../figs/MC_decay_steps_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_decay_steps_q2.pdf>
+Package pdftex.def Info: ../figs/MC_decay_steps_q2.pdf  used on input line 256.
+(pdftex.def)             Requested size: 250.41425pt x 180.37851pt.
+<../figs/MC_decay_steps_subset_q2.pdf, id=344, 392.43861pt x 282.68486pt>
+File: ../figs/MC_decay_steps_subset_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_decay_steps_subset_q2.pdf>
+Package pdftex.def Info: ../figs/MC_decay_steps_subset_q2.pdf  used on input line 262.
+(pdftex.def)             Requested size: 250.41425pt x 180.37851pt.
+<../figs/MC_decay_rewards_q2.pdf, id=345, 421.07686pt x 282.68486pt>
+File: ../figs/MC_decay_rewards_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_decay_rewards_q2.pdf>
+Package pdftex.def Info: ../figs/MC_decay_rewards_q2.pdf  used on input line 270.
+(pdftex.def)             Requested size: 250.41425pt x 168.11546pt.
+<../figs/MC_decay_rewards_subset_q2.pdf, id=346, 421.07686pt x 282.68486pt>
+File: ../figs/MC_decay_rewards_subset_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_decay_rewards_subset_q2.pdf>
+Package pdftex.def Info: ../figs/MC_decay_rewards_subset_q2.pdf  used on input line 276.
+(pdftex.def)             Requested size: 250.41425pt x 168.11546pt.
+<../figs/MC_normal_steps_q2.pdf, id=347, 392.43861pt x 282.68486pt>
+File: ../figs/MC_normal_steps_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_normal_steps_q2.pdf>
+Package pdftex.def Info: ../figs/MC_normal_steps_q2.pdf  used on input line 289.
+(pdftex.def)             Requested size: 250.41425pt x 180.37851pt.
+<../figs/MC_normal_steps_subset_q2.pdf, id=348, 392.43861pt x 282.68486pt>
+File: ../figs/MC_normal_steps_subset_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_normal_steps_subset_q2.pdf>
+Package pdftex.def Info: ../figs/MC_normal_steps_subset_q2.pdf  used on input line 295.
+(pdftex.def)             Requested size: 250.41425pt x 180.37851pt.
+<../figs/MC_normal_rewards_all_q2.pdf, id=349, 405.12665pt x 293.31834pt>
+File: ../figs/MC_normal_rewards_all_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_normal_rewards_all_q2.pdf>
+Package pdftex.def Info: ../figs/MC_normal_rewards_all_q2.pdf  used on input line 303.
+(pdftex.def)             Requested size: 250.41425pt x 181.3005pt.
+<../figs/MC_normal_rewards_subset_q2.pdf, id=350, 405.12665pt x 293.31834pt>
+File: ../figs/MC_normal_rewards_subset_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_normal_rewards_subset_q2.pdf>
+Package pdftex.def Info: ../figs/MC_normal_rewards_subset_q2.pdf  used on input line 309.
+(pdftex.def)             Requested size: 250.41425pt x 181.3005pt.
+
+
+[7 <../figs/MC_decay_steps_q2.pdf> <../figs/MC_decay_steps_subset_q2.pdf> <../figs/MC_decay_rewards_q2.pdf> <../figs/MC_decay_rewards_subset_q2.pdf> <../figs/MC_normal_steps_q2.pdf> <../figs/MC_normal_steps_subset_q2.pdf>]
+<../figs/Sarsa_steps_decay_all_q2.pdf, id=581, 393.52078pt x 282.68486pt>
+File: ../figs/Sarsa_steps_decay_all_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_steps_decay_all_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_steps_decay_all_q2.pdf  used on input line 323.
+(pdftex.def)             Requested size: 250.41425pt x 179.88246pt.
+<../figs/Sarsa_decay_steps_subset_q2.pdf, id=582, 393.52078pt x 282.68486pt>
+File: ../figs/Sarsa_decay_steps_subset_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_decay_steps_subset_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_decay_steps_subset_q2.pdf  used on input line 329.
+(pdftex.def)             Requested size: 250.41425pt x 179.88246pt.
+<../figs/Sarsa_decay_rewards_all_q2.pdf, id=583, 417.55528pt x 282.68486pt>
+File: ../figs/Sarsa_decay_rewards_all_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_decay_rewards_all_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_decay_rewards_all_q2.pdf  used on input line 337.
+(pdftex.def)             Requested size: 250.41425pt x 169.53026pt.
+<../figs/Sarsa_decay_rewards_subset_q2.pdf, id=584, 419.46867pt x 282.68486pt>
+File: ../figs/Sarsa_decay_rewards_subset_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_decay_rewards_subset_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_decay_rewards_subset_q2.pdf  used on input line 343.
+(pdftex.def)             Requested size: 250.41425pt x 168.76247pt.
+<../figs/Sarsa_steps_normal_all_q2.pdf, id=585, 393.52078pt x 282.68486pt>
+File: ../figs/Sarsa_steps_normal_all_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_steps_normal_all_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_steps_normal_all_q2.pdf  used on input line 354.
+(pdftex.def)             Requested size: 250.41425pt x 179.88246pt.
+<../figs/Sarsa_steps_normal_subset_q2.pdf, id=586, 393.52078pt x 282.68486pt>
+File: ../figs/Sarsa_steps_normal_subset_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_steps_normal_subset_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_steps_normal_subset_q2.pdf  used on input line 360.
+(pdftex.def)             Requested size: 250.41425pt x 179.88246pt.
+
+
+[8 <../figs/MC_normal_rewards_all_q2.pdf> <../figs/MC_normal_rewards_subset_q2.pdf> <../figs/Sarsa_steps_decay_all_q2.pdf> <../figs/Sarsa_decay_steps_subset_q2.pdf> <../figs/Sarsa_decay_rewards_all_q2.pdf> <../figs/Sarsa_decay_rewards_subset_q2.pdf>]
+<../figs/Sarsa_normal_rewards_all_q2.pdf, id=833, 408.31041pt x 282.68486pt>
+File: ../figs/Sarsa_normal_rewards_all_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_normal_rewards_all_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_normal_rewards_all_q2.pdf  used on input line 368.
+(pdftex.def)             Requested size: 250.41425pt x 173.37352pt.
+<../figs/Sarsa_normal_rewards_subset_q2.pdf, id=834, 408.31041pt x 282.68486pt>
+File: ../figs/Sarsa_normal_rewards_subset_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_normal_rewards_subset_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_normal_rewards_subset_q2.pdf  used on input line 374.
+(pdftex.def)             Requested size: 250.41425pt x 173.37352pt.
+<../figs/MC_decay_optimalPol_q2.pdf, id=835, 389.3264pt x 282.68486pt>
+File: ../figs/MC_decay_optimalPol_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_decay_optimalPol_q2.pdf>
+Package pdftex.def Info: ../figs/MC_decay_optimalPol_q2.pdf  used on input line 385.
+(pdftex.def)             Requested size: 250.41425pt x 181.82782pt.
+<../figs/MC_normal_optPol_q2.pdf, id=836, 396.7918pt x 282.68486pt>
+File: ../figs/MC_normal_optPol_q2.pdf Graphic file (type pdf)
+<use ../figs/MC_normal_optPol_q2.pdf>
+Package pdftex.def Info: ../figs/MC_normal_optPol_q2.pdf  used on input line 391.
+(pdftex.def)             Requested size: 250.41425pt x 178.40295pt.
+<../figs/Sarsa_optPolLengths_decay_q2.pdf, id=837, 391.24605pt x 282.68486pt>
+File: ../figs/Sarsa_optPolLengths_decay_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_optPolLengths_decay_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_optPolLengths_decay_q2.pdf  used on input line 399.
+(pdftex.def)             Requested size: 250.41425pt x 180.93494pt.
+<../figs/Sarsa_optPolLengths_normal_q2.pdf, id=838, 389.3264pt x 282.68486pt>
+File: ../figs/Sarsa_optPolLengths_normal_q2.pdf Graphic file (type pdf)
+<use ../figs/Sarsa_optPolLengths_normal_q2.pdf>
+Package pdftex.def Info: ../figs/Sarsa_optPolLengths_normal_q2.pdf  used on input line 405.
+(pdftex.def)             Requested size: 250.41425pt x 181.82782pt.
+
+
+[9 <../figs/Sarsa_steps_normal_all_q2.pdf> <../figs/Sarsa_steps_normal_subset_q2.pdf> <../figs/Sarsa_normal_rewards_all_q2.pdf> <../figs/Sarsa_normal_rewards_subset_q2.pdf> <../figs/MC_decay_optimalPol_q2.pdf> <../figs/MC_normal_optPol_q2.pdf>]
+
+[10 <../figs/Sarsa_optPolLengths_decay_q2.pdf> <../figs/Sarsa_optPolLengths_normal_q2.pdf>]
+<../figs/SemiGradSarsa.png, id=1158, 816.55063pt x 443.6575pt>
 File: ../figs/SemiGradSarsa.png Graphic file (type png)
 <use ../figs/SemiGradSarsa.png>
-Package pdftex.def Info: ../figs/SemiGradSarsa.png  used on input line 201.
+Package pdftex.def Info: ../figs/SemiGradSarsa.png  used on input line 433.
 (pdftex.def)             Requested size: 389.53423pt x 211.64662pt.
 
 
-[5]
+[11 <../figs/SemiGradSarsa.png>]
 
-[6 <../figs/SemiGradSarsa.png>]
+[12]
 
-[7]
-<../figs/corr_matrix.pdf, id=350, 428.92374pt x 335.11732pt>
+[13]
+<../figs/corr_matrix.pdf, id=1175, 428.92374pt x 335.11732pt>
 File: ../figs/corr_matrix.pdf Graphic file (type pdf)
 <use ../figs/corr_matrix.pdf>
-Package pdftex.def Info: ../figs/corr_matrix.pdf  used on input line 358.
+Package pdftex.def Info: ../figs/corr_matrix.pdf  used on input line 590.
 (pdftex.def)             Requested size: 445.18561pt x 347.8337pt.
 
 
-[8]
-<../figs/state_vals_training.pdf, id=354, 423.06004pt x 380.25752pt>
+[14]
+<../figs/state_vals_training.pdf, id=1179, 423.06004pt x 380.25752pt>
 File: ../figs/state_vals_training.pdf Graphic file (type pdf)
 <use ../figs/state_vals_training.pdf>
-Package pdftex.def Info: ../figs/state_vals_training.pdf  used on input line 366.
+Package pdftex.def Info: ../figs/state_vals_training.pdf  used on input line 598.
 (pdftex.def)             Requested size: 445.18561pt x 400.1699pt.
 
 
-[9 <../figs/corr_matrix.pdf>]
+[15 <../figs/corr_matrix.pdf>]
 
-[10 <../figs/state_vals_training.pdf>]
-<../figs/state_vals_testing.pdf, id=446, 423.06004pt x 380.25752pt>
+[16 <../figs/state_vals_training.pdf>]
+<../figs/state_vals_testing.pdf, id=1271, 423.06004pt x 380.25752pt>
 File: ../figs/state_vals_testing.pdf Graphic file (type pdf)
 <use ../figs/state_vals_testing.pdf>
-Package pdftex.def Info: ../figs/state_vals_testing.pdf  used on input line 378.
+Package pdftex.def Info: ../figs/state_vals_testing.pdf  used on input line 610.
 (pdftex.def)             Requested size: 445.18561pt x 400.1699pt.
 
 
-[11 <../figs/state_vals_testing.pdf>]
+[17 <../figs/state_vals_testing.pdf>]
 
-[12])
+[18])
 
-[13] (./run.aux)
+[19] (./run.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 18236 strings out of 473190
- 351109 string characters out of 5715801
- 727100 words of memory out of 5000000
- 41182 multiletter control sequences out of 15000+600000
+ 18410 strings out of 473190
+ 359050 string characters out of 5715801
+ 727129 words of memory out of 5000000
+ 41356 multiletter control sequences out of 15000+600000
  567867 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,10n,91p,1196b,315s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on run.pdf (13 pages, 1756875 bytes).
+ 84i,10n,91p,1235b,315s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
+Output written on run.pdf (19 pages, 2486359 bytes).
 PDF statistics:
- 542 PDF objects out of 1000 (max. 8388607)
- 126 compressed objects within 2 object streams
+ 1375 PDF objects out of 1440 (max. 8388607)
+ 245 compressed objects within 3 object streams
  0 named destinations out of 1000 (max. 500000)
- 83 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 188 words of extra memory for PDF output out of 10000 (max. 10000000)
 

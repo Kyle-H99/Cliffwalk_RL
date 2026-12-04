@@ -32,6 +32,8 @@ The gridworld for this problem is represented in the following 2D grid:
 
 \vspace{2em}
 
+\newcommand{\environmentCaption}{`S' is the start cell, `F' is the finish cell, `C' are cliffs, and `.' are cells the agent can move to.}
+
 % cliffwalk diagram
 \begin{center}
 \captionof*{figure}{Cliffwalk Gridworld Diagram}
@@ -43,7 +45,7 @@ S   C   C   C   C   C   C   C   C   C   F
 .   .   .   .   .   .   .   .   .   .   . 
 .   .   .   .   .   .   .   .   .   .   .
 \end{BVerbatim}
-\captionof{figure}{The cliffwalk gridworld. `S' is the start cell, `F' is the finish cell, `C' are cliffs, and `.' are cells the agent can move to.}
+\captionof{figure}{\environmentCaption}
 \label{fig:cliffwalk}
 \end{center}
 
@@ -188,6 +190,236 @@ The differences in performance between the two algorithms can be seen clearly in
 
 Differences between the two learning algorithms can also be seen in the optimal path learned in the cliffwalk gridworld. As stated, Q learning is an off-policy aglorithm that assumes the next state-action taken is the one which returns the highest estimated return. However, since our policy is \egreedy, the is always an $\epsilon$ chace of exploration that may take the agent off the cliff. Therefore, since Sarsa uses boostrapped returns from actions followed by the policy, it learns a further route from the cliffs, and therefore safer, while Q learning `ignores' the possibility the agent may explore and fall off the cliff in any action. The results can be seen in figures 6 and 7. The Sarsa agent learns a path that stays three rows away from the cliffs for the majority of the path, accounting for the possibility of exploring in the direction of the cliffs. Meanwhile, the Q learning algorithm stays just one row away, giving the shortest distance from start to finish.
 
+
+
+
+
+
+
+
+\pagebreak
+
+\qn{2}
+
+
+\renewcommand{\episodes}{\ensuremath{5,000}\xspace}
+\renewcommand{\simulations}{\ensuremath{5}\xspace}
+\renewcommand{\alphaParam}{\ensuremath{0.1}\xspace}
+\renewcommand{\epsilonParam}{\ensuremath{0.1}\xspace}
+\renewcommand{\subsetRange}{\ensuremath{[4500:5000]}\xspace}
+
+\newcommand{\decayingEp}{decaying $\epsilon$\xspace}
+\newcommand{\optPolInterval}{\ensuremath{10}\xspace}
+\newcommand{\decayStart}{\ensuremath{0.3}\xspace}
+\newcommand{\decayEnd}{\ensuremath{0.01}\xspace}
+
+For part 2, I was interested in experimenting with MC and TD methods in an alternate cliff environment. My goal was to measure the results of an \egreedy policy as well as a \decayingEp policy with each learning algorithm. To measure the performace of the changes in the exploration function, I chose to record the mean steps per episode and mean sum of rewards per episode, as in part one. In addition, I will measure the length of the optimal policy learned at various intervals of training. This will allow a better understanding of the improvements \decayingEp offer over \egreedy, if any. My hypothesis for these experiements are that Both \egreedy and \decayingEp applied to TD will outperform the same exploration methods applied to MC methods, measured by the rate at which an optimal policy is found. I also hypothesize that for both MC and TD, the \decayingEp method will outperform the \egreedy policy, since the agent will explore more often in the beginning stages, and settle to an optimal policy sooner.
+
+Below is the first visit MC algorithm used. A modification was used in my implementation where ..
+
+FINISH
+
+\begin{center}
+    \includegraphics[width=0.7\linewidth]{"../figs/MC-first-visit.png"}
+\end{center}
+
+For the \egreedy policy, epsilon = \epsilonParam. For the \decayingEp exploration function, I chose to decay from \decayStart to \decayingEp over \episodes episodes using the following function:
+
+$$DecayRate = (\frac{\decayEnd}{\decayStart})^{\frac{1}{\episodes}}$$
+
+The decay rate is applied at the end of each epiosde. The puropse of this is to allow an exponential decay of epsilon over the course of the training, which will result in hopefully a faster convergence to an optimal policy. The cliff environment can be seen below:
+
+% environment PT2
+\begin{center}
+\captionof*{figure}{Cliffwalk Gridworld, MC vs TD \egreedy, \decayingEp}
+\begin{BVerbatim}[fontsize=\small]
+S    .    .    C    .    .    .    .    .    .    . 
+.    .    .    .    .    C    .    .    C    .    . 
+.    C    .    .    .    .    .    .    .    .    C 
+.    .    .    .    .    .    .    .    .    .    . 
+.    .    C    .    .    .    .    .    .    .    . 
+.    .    .    .    .    C    .    .    .    .    F
+\end{BVerbatim}
+\captionof{figure}{\environmentCaption}
+\label{fig:cliffwalk pt2}
+\end{center}
+
+
+\textbf{\large Results}
+
+Below are the results for MC with \decayingEp :
+
+% rewards and steps, MC Decay
+\begin{center}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_decay_steps_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_decay_steps_subset_q2.pdf"}
+
+    \end{minipage}
+
+    \vspace{0.1em}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_decay_rewards_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_decay_rewards_subset_q2.pdf"}
+
+    \end{minipage}
+
+    \captionof{figure}{Performance of MC with decaying epsilon. The top row shows mean steps per episode, while the bottom row shows mean sum of rewards per episode. The left column shows results over all episodes, while the right column shows results for episodes \subsetRange. All results are averaged over \simulations independent simulations, with standard errors shown. $\alpha = \alphaParam$, and $\epsilon$ decays from \decayStart to \decayEnd.}
+\end{center}
+
+Below are the results for MC with \egreedy :
+
+% rewards and steps, MC e-greedy
+\begin{center}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_normal_steps_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_normal_steps_subset_q2.pdf"}
+
+    \end{minipage}
+
+    \vspace{0.1em}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_normal_rewards_all_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_normal_rewards_subset_q2.pdf"}
+
+    \end{minipage}
+
+    \captionof{figure}{Performance of MC with \egreedy. The top row shows mean steps per episode, while the bottom row shows mean sum of rewards per episode. The left column shows results over all episodes, while the right column shows results for episodes \subsetRange. All results are averaged over \simulations independent simulations, with standard errors shown. $\alpha = \alphaParam$, and $\epsilon$ decays from \decayStart to \decayEnd.}
+\end{center}
+
+
+Below are the results for TD with \decayingEp :
+
+% rewards and steps, TD Decay
+\begin{center}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_steps_decay_all_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_decay_steps_subset_q2.pdf"}
+
+    \end{minipage}
+
+    \vspace{0.1em}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_decay_rewards_all_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_decay_rewards_subset_q2.pdf"}
+
+    \end{minipage}
+
+    \captionof{figure}{Performance of Sarsa with decaying epsilon. The top row shows mean steps per episode, while the bottom row shows mean sum of rewards per episode. The left column shows results over all episodes, while the right column shows results for episodes \subsetRange. All results are averaged over \simulations independent simulations, with standard errors shown. $\alpha = \alphaParam$, and $\epsilon$ decays from \decayStart to \decayEnd.}
+\end{center}
+
+% rewards and steps, TD e-greedy
+\begin{center}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_steps_normal_all_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_steps_normal_subset_q2.pdf"}
+
+    \end{minipage}
+
+    \vspace{0.1em}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_normal_rewards_all_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_normal_rewards_subset_q2.pdf"}
+
+    \end{minipage}
+
+    \captionof{figure}{Performance of Sarsa with \egreedy. The top row shows mean steps per episode, while the bottom row shows mean sum of rewards per episode. The left column shows results over all episodes, while the right column shows results for episodes \subsetRange. All results are averaged over \simulations independent simulations, with standard errors shown. $\alpha = \alphaParam$, and $\epsilon$ decays from \decayStart to \decayEnd.}
+\end{center}
+
+% optimal policies, MC and TD, decaying and e-greedy
+\begin{center}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_decay_optimalPol_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/MC_normal_optPol_q2.pdf"}
+
+    \end{minipage}
+
+    \vspace{0.1em}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_optPolLengths_decay_q2.pdf"}
+
+    \end{minipage}
+    \hspace{0.1em}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{"../figs/Sarsa_optPolLengths_normal_q2.pdf"}
+
+    \end{minipage}
+
+    \captionof{figure}{Length of optimal policy for MC and TD, \decayingEp and \egreedy. Agents followed the best policy at intervals of \optPolInterval episodes. Left column shows optimal policy lengths for \decayingEp while right column shows \egreedy. Results are averaged over \simulations independent simulations, with standard errors shown. $\alpha = \alphaParam$, and $\epsilon$ decays from \decayStart to \decayEnd over \episodes episodes.}
+\end{center}
+
+
+
+
+
+\textbf{\large Discussion}
+
+Due to training being deferred until the end of each episode with MC methods, training with this algorithm took a significant amount of time, even in an environment with sparse cliffs. To accomodate for this, a smaller environment was necessitated, as well as sparse cliffs and a reduced total number of training episodes. However, the results show conclusive differences between the training methods.
+
+
+
+\pagebreak
 
 
 \qn{3}

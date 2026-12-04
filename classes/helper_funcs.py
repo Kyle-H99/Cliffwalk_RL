@@ -296,7 +296,7 @@ def graphSeries(data: NDArray[np.float64], filename: str, graphTitle: str, yLabe
         ax.plot(subset.index, upper, color="#c1440e", linewidth=2.0, alpha=0.2, zorder=2)  #type:ignore
 
     # the mean line, drawn on top
-    ax.plot(subset.index, subset.values, color="#1d3557", linewidth=1.0, label="Mean", zorder=3)  #type:ignore
+    ax.plot(subset.index, subset.values, color="#1d3557", linewidth=1.5, label="Mean", zorder=3)  #type:ignore
 
     ax.set_xlabel("Episode")  #type:ignore
     ax.set_ylabel(yLabel)  #type:ignore

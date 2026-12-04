@@ -76,7 +76,7 @@ class Agent:
             - otherwise get next action and move
             """
 
-            if pathCount >= 1000:
+            if pathCount >= 5000:
                 break
 
             cells.append(self.currentCell)
